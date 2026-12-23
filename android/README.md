@@ -1,4 +1,4 @@
-# Forma Android 1.44
+# Unreal Models Android 1.45
 
 Private project. Only distribute out/Forma.apk and update.json. Never distribute the signing backup, runtime, or private project. The encrypted editor is the supplied Forma 1.35 bundle. Its unencrypted source is not part of this project.
 
@@ -52,3 +52,7 @@ The launcher writes the editor once to the main WebView. The session-gated exten
 ## Studio 1.44
 
 The Android workspace opens with the desktop ribbon and docked panels. The original scene renderer stays in its own document with its event handlers. The desktop controls use a shadow root and position the renderer in the space between the panels. There is no Android iframe or alternate toolbar. The launcher requires the authenticated workspace and verifies it before opening. Run the Chromium fixture in desktop/test_android.py to test the interface with a synthetic scene and simulated commands.
+
+## 1.45
+
+The launcher now starts at the Unreal Models menu. Each opening of the protected workspace requires a key. Existing project storage and Android package identity are preserved. The touch navigation zone follows the renderer bounds. Use View for camera settings, and MCP for connector settings and tool discovery. Keep the connector URL private. Run node gateway/test-mcp.mjs from the repository root for an isolated protocol test.

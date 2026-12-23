@@ -1,24 +1,38 @@
 <!doctype html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d0d11"><link rel="icon" href="F-512.png">
-<title>Forma Pro • Private Edition</title>
+<meta name="theme-color" content="#070707"><link rel="icon" href="F-512.png">
+<title>Unreal Models</title>
 <link rel="stylesheet" href="imo.css"></head><body id="forma-login">
-<header><img src="F-512.png" width="38" height="38" alt=""><div>Forma Pro<small>Private edition</small></div><a href="https://appassets.androidplatform.net/updates">Updates ↗</a></header>
-<main><section>
-<div class="intro"><h1>Forma Studio</h1><span>3D model editor</span></div>
+<canvas id="waves" aria-hidden="true"></canvas>
+<header><span>UM <i>/</i> 1.45</span><a href="https://appassets.androidplatform.net/updates">Updates ↗</a></header>
+<main id="landing">
+<img src="F-512.png" alt="" id="mark">
+<h1>Unreal <strong>Models</strong></h1>
+<nav>
+<button data-action="new" id="new"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>New project</button>
+<button data-action="open"><svg viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h8v3M3 19l3-8h16l-3 8z"/></svg>Open project</button>
+<button data-action="import"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Import model</button>
+</nav>
+<div class="caption">Start with</div>
+<div id="templates">
+<button data-action="cube"><svg viewBox="0 0 150 78"><defs><linearGradient id="face" x2=".4" y2="1"><stop stop-color="#ddd"/><stop offset="1" stop-color="#777"/></linearGradient></defs><path d="M50 18l16-9 40 5-13 11z" fill="#e3e1df"/><path d="M50 18l43 7v43l-43-8z" fill="url(#face)"/><path d="M93 25l13-11v40L93 68z" fill="#55524f"/></svg><b>Cube</b><small>A block to shape</small></button>
+<button data-action="parts"><svg viewBox="0 0 150 78"><defs><radialGradient id="gold" cx=".28" cy=".24" r=".78"><stop stop-color="#ffed9f"/><stop offset=".55" stop-color="#d69122"/><stop offset="1" stop-color="#573009"/></radialGradient><linearGradient id="cyl"><stop stop-color="#581f15"/><stop offset=".33" stop-color="#d64729"/><stop offset="1" stop-color="#6a170b"/></linearGradient></defs><path d="M8 28l6-6 23 2v28l-6 6L8 56z" fill="#6e7074"/><path d="M8 28l23 2v28L8 56z" fill="#a8a9b0"/><path d="M8 28l6-6 23 2-6 6z" fill="#ccc"/><path d="M41 53l17-32 17 6-7 32z" fill="#1872b4"/><path d="M68 59l7-32 4 24z" fill="#154064"/><circle cx="96" cy="42" r="15" fill="url(#gold)"/><path d="M116 28v28q12 7 25 0V28z" fill="url(#cyl)"/><ellipse cx="128.5" cy="28" rx="12.5" ry="4" fill="#e65436"/></svg><b>Roblox parts</b><small>Four basic shapes</small></button>
+<button data-action="sphere"><svg viewBox="0 0 150 78"><defs><radialGradient id="clay" cx=".24" cy=".22" r=".85"><stop stop-color="#ffe2c3"/><stop offset=".42" stop-color="#cf8455"/><stop offset=".9" stop-color="#39221d"/><stop offset="1" stop-color="#ec9351"/></radialGradient></defs><circle cx="75" cy="39" r="29" fill="url(#clay)" stroke="#ffac63" stroke-width=".6"/></svg><b>Sphere</b><small>A clay-colored ball</small></button>
+<button data-action="empty"><svg viewBox="0 0 150 78" stroke-width="2"><path stroke="#428dff" d="M75 51V13"/><path stroke="#87bf40" d="M75 51l-37-6"/><path stroke="#f24a45" d="M75 51l16-21"/><circle cx="75" cy="13" r="3.4" fill="#428dff"/><circle cx="38" cy="45" r="3.4" fill="#87bf40"/><circle cx="91" cy="30" r="3.4" fill="#f24a45"/><circle cx="75" cy="51" r="3" fill="white"/></svg><b>Empty</b><small>Just the grid</small></button>
+</div>
+</main>
+<footer><button data-action="connect">MCP connections</button><button onclick="document.querySelector('dialog').showModal()">Help</button></footer>
+<section id="gate" hidden>
+<button id="back">‹ &nbsp; Main menu</button><h2 id="intent"></h2>
 <form><label for="access">Access key</label>
 <div class="field"><input id="access" type="password" autocomplete="off" autocapitalize="characters" required placeholder="F30-…" spellcheck="false" aria-describedby="note"><button id="reveal" type="button">Show</button></div>
-<label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px"><input style="width:auto;accent-color:#e61838" type="checkbox" checked id="remember">Remember this device</label>
-<div class="actions" style="grid-template-columns:1fr"><button id="go" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10H19V21H5ZM8 10V7A4 4 0 0 1 16 7V10"/></svg>Open studio</button></div>
-<small role="status" id="note">Enter your key to install the editor (2.9 MB).</small></form>
-<div id="loading" hidden role="status">
-<div class="line"><span id="stage"></span><b id="percent"></b></div>
-<div id="track" role="progressbar" aria-label="Studio files" aria-valuemin="0" aria-valuemax="100"><div></div></div>
-<small id="detail"></small></div>
-</section><footer>Forma 1.44 &nbsp; / &nbsp; <button onclick="document.querySelector('dialog').showModal()">Help</button></footer></main>
-<dialog><h1>Open Forma</h1><p>Enter your F30 key to open the editor. On a shared device, turn off Remember this device.</p><p>After verification, Forma installs the editor in private app storage. Keep the app open until setup finishes. Keep the original project for animation and effects.</p><button onclick="this.closest('dialog').close()">Close</button></dialog>
-
+<button id="go" type="submit">Unlock studio →</button>
+<small role="status" id="note">Use your existing F30 key to continue.</small></form>
+<div id="loading" hidden role="status"><div class="line"><span id="stage"></span><b id="percent"></b></div><div id="track" role="progressbar" aria-label="Studio files" aria-valuemin="0" aria-valuemax="100"><div></div></div><small id="detail"></small></div>
+</section>
+<dialog><h2>Unreal Models</h2><p>Choose a project or template, then enter your F30 key. You need an internet connection to verify access and load the editor.</p><p>Find camera controls in View. Drag panel titles to dock them, or choose Window → Reset layout. Open MCP connections to link your editor.</p><button onclick="this.closest('dialog').close()">Close</button></dialog>
+<script src="menu.js"></script>
 <script>
 (()=>{
 const q=s=>document.querySelector(s),input=q('#access'),show=q('#reveal'),btn=q('#go'),note=q('#note')
@@ -39,8 +53,8 @@ async function openStudio(saved){
  const code=input.value.replace(/\s/g,'').toUpperCase(),ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000)
  try{
  if(!saved&&!/^F30-[A-F0-9]{32}$/.test(code))throw Error('Enter your full F30 key.')
- btn.disabled=true;input.readOnly=true;input.blur();stage(saved?'Restoring session…':'Checking key…','Connecting to Forma')
- const r=await fetch(base+'/unlock?build=144',{method:'POST',headers:saved?{'X-Forma-Session':saved}:{'X-Forma-Key':code},signal:ctrl.signal,cache:'no-store'})
+ q('#back').hidden=true;btn.disabled=true;input.readOnly=true;input.blur();stage(saved?'Restoring session…':'Checking key…','Connecting to Unreal Models')
+ const r=await fetch(base+'/unlock?build=145',{method:'POST',headers:saved?{'X-Forma-Session':saved}:{'X-Forma-Key':code},signal:ctrl.signal,cache:'no-store'})
  if(r.status===426)throw Error('Update required. Tap Updates to install the latest version.');if(r.status===403)throw Error('Key inactive or expired. Contact the owner.');if(r.status===401){try{localStorage.removeItem(store)}catch{}throw Error(saved?'Session expired. Enter your key again.':'Check your access key.')}
  if(!r.ok)throw Error(r.status===429?'Daily limit reached. Resets at midnight Bali time.':'Server unavailable. Try again.')
  const {payload,route,project,remaining,reset,slot,session,limit}=await r.json()
@@ -59,16 +73,18 @@ async function openStudio(saved){
   await new Promise(resolve=>setTimeout(resolve,200))
   state=prompt('forma:status','')
  }
- stage('Opening Forma…','Starting the editor',100)
+ stage('Opening Unreal Models…','Starting the editor',100)
  await new Promise((resolve,reject)=>{
   const script=document.createElement('script')
   const timeout=setTimeout(()=>reject(Error('The editor took too long to load. Try again.')),15000)
-  script.src='bundle.js';script.onload=()=>{clearTimeout(timeout);resolve()};script.onerror=()=>{clearTimeout(timeout);reject(Error('Could not open the editor. Restart Forma.'))}
+  script.src='bundle.js';script.onload=()=>{clearTimeout(timeout);resolve()};script.onerror=()=>{clearTimeout(timeout);reject(Error('Could not open the editor. Restart Unreal Models.'))}
   document.head.append(script)
  })
  const key=await crypto.subtle.importKey('raw',bytes(payload),'AES-GCM',false,['decrypt']),data=bytes(window.encrypted)
  const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12)))
- try{if(q('#remember').checked)localStorage.setItem(store,session);else localStorage.removeItem(store)}catch{}
+ try{localStorage.removeItem(store)}catch{}
+ window.umIntent=q('#intent').dataset.action
+ window.umRoute=route
  window.fpass={project,remaining,limit,reset,slot,session,base,store}
  form.reset()
  await new Promise(done=>setTimeout(done,200))
@@ -79,7 +95,7 @@ async function openStudio(saved){
   const timeout=new AbortController(),stop=setTimeout(()=>timeout.abort(),12000)
   let raw
   try{
-   const resp=await fetch('https://forma-download.forma-studio-68e629.workers.dev/workspace-144',{method:'POST',headers:{'X-Forma-Session':session},signal:timeout.signal,cache:'no-store'})
+   const resp=await fetch('https://forma-download.forma-studio-68e629.workers.dev/workspace-145',{method:'POST',headers:{'X-Forma-Session':session},signal:timeout.signal,cache:'no-store'})
    if(!resp.ok)throw Error('Panels unavailable')
    raw=await resp.arrayBuffer()
   }finally{clearTimeout(stop)}
@@ -94,9 +110,9 @@ async function openStudio(saved){
  }
  prompt('forma:opening','')
  document.open();document.write(html.replaceAll('ROUTETOKEN',route));document.write('<link rel="stylesheet" id="imo-editor-style" href="editor.css"><link rel="stylesheet" href="safe.css"><script src="imo-hash.js"><\/script><script src="imo-model.js"><\/script><script src="cloud-model.js"><\/script><script src="imo-link.js"><\/script>'+panels);document.close()
- }catch(e){load.hidden=true;form.hidden=false;note.className='error';note.textContent=e.name==='AbortError'?'Connection timed out. Try again.':e.name==='OperationError'?'Unable to open this editor package. Check Updates.':e.message;btn.disabled=false;input.readOnly=false}finally{clearTimeout(timer)}
+ }catch(e){q('#back').hidden=false;load.hidden=true;form.hidden=false;note.className='error';note.textContent=e.name==='AbortError'?'Connection timed out. Try again.':e.name==='OperationError'?'Unable to open this editor package. Check Updates.':e.message;btn.disabled=false;input.readOnly=false}finally{clearTimeout(timer)}
 }
 form.onsubmit=e=>{e.preventDefault();openStudio(null)}
-try{const token=localStorage.getItem(store);if(token&&!location.search.includes('retry=1'))openStudio(token)}catch{}
+
 
 })()</script></body></html>

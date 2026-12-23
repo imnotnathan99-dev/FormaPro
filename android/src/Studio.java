@@ -45,7 +45,7 @@ public class Studio extends Activity{
   Window w=getWindow();WindowManager.LayoutParams attr=w.getAttributes();
   attr.layoutInDisplayCutoutMode=android.os.Build.VERSION.SDK_INT>=30?3:WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
   w.setAttributes(attr);
-  frame=new FrameLayout(this);frame.setBackgroundColor(0xff0d0d11);
+  frame=new FrameLayout(this);frame.setBackgroundColor(0xff070707);
   frame.addView(view,new FrameLayout.LayoutParams(-1,-1));
   frame.setOnApplyWindowInsetsListener((v,i)->{
    int l=0,t=0,r=0,b=0;
@@ -73,12 +73,12 @@ public class Studio extends Activity{
  void opening(){
   clearCurtain();
   LinearLayout box=new LinearLayout(this);box.setOrientation(LinearLayout.VERTICAL);
-  box.setGravity(Gravity.CENTER);box.setBackgroundColor(0xff101116);
+  box.setGravity(Gravity.CENTER);box.setBackgroundColor(0xff090909);
   box.setClickable(true);box.setPadding(36,16,36,16);
-  TextView title=new TextView(this);title.setText("Opening Forma…");title.setTextColor(0xffffffff);
+  TextView title=new TextView(this);title.setText("Opening Unreal Models…");title.setTextColor(0xffffffff);
   title.setGravity(Gravity.CENTER);title.setTextSize(18);box.addView(title);
   ProgressBar bar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
-  bar.setIndeterminate(true);bar.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(0xffff435f));
+  bar.setIndeterminate(true);bar.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(0xffff8637));
   box.addView(bar,new LinearLayout.LayoutParams(Math.min(720,(int)(view.getWidth()*.72)),-2));
   curtain=box;frame.addView(box,new FrameLayout.LayoutParams(-1,-1));
   int id=launchId;
@@ -107,7 +107,7 @@ public class Studio extends Activity{
   view=new WebView(this);setupDisplay();
   WebSettings s=view.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);
   s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-  view.setBackgroundColor(0xff0d0d11);
+  view.setBackgroundColor(0xff070707);
   view.setWebViewClient(new WebViewClient(){
    @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){
 
@@ -209,7 +209,7 @@ public class Studio extends Activity{
   }
  }
  @Override public void onBackPressed(){
-  new AlertDialog.Builder(this).setTitle("Forma").setItems(new String[]{"Resume","Check for updates","Home (leave current project)","Exit","Toggle full viewport"},(d,w)->{
+  new AlertDialog.Builder(this).setTitle("Unreal Models").setItems(new String[]{"Resume","Check for updates","Home (leave current project)","Exit","Toggle full viewport"},(d,w)->{
    if(w==4)view.evaluateJavascript("window.formaToggleStudio?.()",null);
    if(w==1)updates.check(true);
    if(w==2||w==3)new AlertDialog.Builder(this).setMessage("Unsaved changes may be lost. Continue?").setNegativeButton("Cancel",null).setPositiveButton("Continue",(a,i)->{if(w==2){clearCurtain();view.loadUrl(BASE+"index.html?retry=1");}else finish();}).show();

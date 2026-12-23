@@ -45,6 +45,9 @@ export async function start(root,html,account,android=false){
  if(android){
   app.style.color='#f7f7f8'
   app.classList.add('android')
+  $('nav span').textContent='Unreal Models'
+  $('.tabs b').textContent='UM'
+  $('nav img').alt='Unreal Models'
   $('nav img').src='F-512.png'
  }
  const area=$('.area'),view=$('section'),frame=$('iframe'),nav=$('nav'),tabs=$('.tabs'),ribbon=$('.ribbon'),menu=$('aside')
@@ -106,20 +109,21 @@ export async function start(root,html,account,android=false){
  const exportAction=['Export RBXM',studio('Export'),'Export']
  function group(name){
   const filter=re=>commands.filter(([s])=>re.test(s))
+  if(android&&name==='MCP')return [['Connections',w.connect,'Model'],['Check MCP tools',()=>w.checkMcp(log),'Output']]
   if(android&&w.extraTabs().includes(name))return w.tabActions(name)
   switch(name){
-   case 'File':return [...(android?[['Roblox',studio('Roblox'),'Model'],['Check for updates',()=>window.prompt('forma:updates',''),'Import']]:[]),...filter(/^(open|save|import|new project|export)/i),exportAction]
+   case 'File':return [...(android?[['Projects',w.projects,'Toolbox'],['Roblox',studio('Roblox'),'Model'],['Check for updates',()=>window.prompt('forma:updates',''),'Import']]:[]),...filter(/^(open|save|import|new project|export)/i),exportAction]
    case 'Edit':return filter(/^(undo|redo|cut|copy|paste|duplicate|delete|select|group|ungroup)/i)
    case 'Model':return [...filter(/^(select|move|scale|rotate|part|add|insert|group|ungroup|duplicate|align)/i),exportAction]
    case 'Window':return [...actions(),reset,full]
-   case 'View':return [...filter(/^(grid|snap|focus|camera|perspective|wireframe|frame)/i),...group('Window')]
+   case 'View':return [...(android?w.camera():[]),...filter(/^(grid|snap|focus|camera|perspective|wireframe|frame)/i),...group('Window')]
    case 'Help':return [['How to dock panels',()=>{if(!dock.loc('Output'))dock.toggle('Output');log('Drag a title to an edge to dock, or release over the viewport to float. Drag borders to resize. Esc cancels. Window → Reset layout restores defaults.');render()}]]
    default:return [...['Select','Move','Scale','Rotate','Undo','Redo','Snap','Grid','Multi','Part','Add Part','Shapes','Import'].map(n=>commands.find(([label])=>label.toLowerCase()===n.toLowerCase())).filter(Boolean),...actions().slice(0,3),exportAction,...(android?[['Roblox',studio('Roblox'),'Model']]:[]),full]
   }
  }
  function render(){
   menu.hidden=true;nav.querySelectorAll('button').forEach(b=>b.remove())
-  for(const name of ['File','Edit','View','Model','Window','Help']){
+  for(const name of ['File','Edit','View','Model','Window',...(android?['MCP']:[]),'Help']){
    const entries=group(name)
    if(!entries.length)continue
    const b=button(nav,name,()=>{
@@ -165,6 +169,7 @@ export async function start(root,html,account,android=false){
   }catch{return}
   if(!Array.isArray(scene?.parts))return
   const sel=Array.isArray(scene.sel)?scene.sel:[],parts=scene.parts
+  if(android){const mcp=document.getElementById('st-mcp')?.textContent;if(mcp)$('footer span').textContent=mcp}
   const next=JSON.stringify(sel)
   if(next!==selection){selection=next;inspected=sel[sel.length-1]}
   const part=parts.find(p=>p.id===inspected)
@@ -199,4 +204,12 @@ export async function start(root,html,account,android=false){
  }
  search.oninput=refresh
  render();log('Workspace open');refresh();setInterval(refresh,450)
+ if(android&&window.umImport){
+  window.umImport=false
+  const choices=commands.filter(([name])=>/^import/i.test(name))
+  menu.replaceChildren()
+  for(const [name,run] of choices)button(menu,name,()=>{menu.hidden=true;run()})
+  if(!choices.length)button(menu,'Load JSON / OBJ',()=>{menu.hidden=true;studio('Export')()})
+  menu.style.left='28px';menu.hidden=false
+ }
 }

@@ -1,7 +1,7 @@
 export function docks(area,view,items){
  const touch=area.closest('.android')!==null
- const store=touch?'forma.android.layout.144':'forma.desktop.layout.1',names=Object.keys(items),sides=['left','right','bottom']
- const defaults=()=>({left:['Toolbox'],right:['Explorer','Properties'],bottom:[],floating:{},size:touch?{left:146,right:174,bottom:106}:{left:224,right:285,bottom:165},weights:{}})
+ const store=touch?'unreal.models.docks.1':'forma.desktop.layout.1',names=Object.keys(items),sides=['left','right','bottom']
+ const defaults=()=>({left:['Toolbox'],right:['Explorer','Properties'],bottom:[],floating:{},size:touch?{left:124,right:148,bottom:94}:{left:224,right:285,bottom:165},weights:{}})
  let state=defaults(),drag,z=4
  try{
   const saved=JSON.parse(localStorage.getItem(store))
@@ -61,9 +61,9 @@ export function docks(area,view,items){
   handles.replaceChildren()
   const narrow=touch&&w<580
   if(!state[rail].length)rail=rail==='left'?'right':'left'
-  const width=s=>state[s].length&&(!narrow||rail===s)?clamp(state.size[s],touch?112:150,w*.44):0
+  const width=s=>state[s].length&&(!narrow||rail===s)?clamp(state.size[s],touch?96:150,w*.44):0
   L=width('left');R=width('right')
-  const factor=Math.min(1,Math.max(0,w-(touch?Math.min(340,w*.49):350))/(L+R||1))
+  const factor=Math.min(1,Math.max(0,w-(touch?Math.min(370,w*.54):350))/(L+R||1))
   L=Math.round(L*factor);R=Math.round(R*factor)
   B=state.bottom.length?clamp(state.size.bottom,85,h*.55):0
   const H=h-B

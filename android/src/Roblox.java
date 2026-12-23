@@ -32,7 +32,7 @@ final class Roblox {
  }
  void logout(){
   generation++;state=verifier=token=who=user="";expiry=0;connecting=false;
-  message("Signed out of Forma's Roblox connection.");
+  message("Signed out of Unreal Models' Roblox connection.");
  }
  void login(){
   if(connecting||publishing)return;
@@ -68,7 +68,7 @@ final class Roblox {
     .appendQueryParameter("redirect_uri",BACK).appendQueryParameter("response_type","code")
     .appendQueryParameter("scope","openid profile asset:read asset:write").appendQueryParameter("state",state)
     .appendQueryParameter("code_challenge_method","S256").appendQueryParameter("code_challenge",challenge).build();
-   message("Finish on Roblox, then return to Forma.");
+   message("Finish on Roblox, then return to Unreal Models.");
    app.startActivity(new Intent(Intent.ACTION_VIEW,uri).addCategory(Intent.CATEGORY_BROWSABLE));
   }catch(Exception e){state=verifier="";message("Could not open a browser.");}
  }
@@ -141,7 +141,7 @@ final class Roblox {
   String operation="";
   try{
    JSONObject creator=new JSONObject().put("userId",uid);
-   JSONObject meta=new JSONObject().put("assetType","Model").put("displayName",name).put("description","Created in Forma")
+   JSONObject meta=new JSONObject().put("assetType","Model").put("displayName",name).put("description","Created in Unreal Models")
       .put("creationContext",new JSONObject().put("creator",creator));
    String boundary="Forma"+UUID.randomUUID().toString().replace("-","");
    String prefix="--"+boundary+"\r\nContent-Disposition: form-data; name=\"request\"\r\nContent-Type: application/json\r\n\r\n"+meta+

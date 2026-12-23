@@ -36,7 +36,7 @@ final class Updates {
  }
  void fallback(String reason){
   if(app.isFinishing()||app.isDestroyed())return;
-  new AlertDialog.Builder(app).setTitle("Forma update").setMessage(reason)
+  new AlertDialog.Builder(app).setTitle("Unreal Models update").setMessage(reason)
     .setPositiveButton("Open download page",(d,w)->{
      try{app.startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(ROOT)));}
      catch(Exception e){app.toast("No browser available");}
@@ -57,8 +57,8 @@ final class Updates {
     long current=app.getPackageManager().getPackageInfo(app.getPackageName(),0).getLongVersionCode();
     app.runOnUiThread(()->{
      busy=false;if(app.isDestroyed()||app.isFinishing())return;
-     if(next<=current){if(showErrors)app.toast("Forma is up to date");return;}
-     new AlertDialog.Builder(app).setTitle("Forma update available").setMessage("Build "+next+" is ready. Save your project before installing.")
+     if(next<=current){if(showErrors)app.toast("Unreal Models is up to date");return;}
+     new AlertDialog.Builder(app).setTitle("Unreal Models update available").setMessage("Build "+next+" is ready. Save your project before installing.")
       .setPositiveButton("Download",(d,w)->download(next,hash)).setNegativeButton("Later",null).show();
     });
    }catch(Exception e){app.runOnUiThread(()->{busy=false;if(showErrors)fallback("Could not reach the update feed. Check your connection or try the download page.");});}
@@ -68,7 +68,7 @@ final class Updates {
   if(busy)return;busy=true;
   android.widget.ProgressBar bar=new android.widget.ProgressBar(app,null,android.R.attr.progressBarStyleHorizontal);
   bar.setMax(100);bar.setIndeterminate(true);
-  AlertDialog dialog=new AlertDialog.Builder(app).setTitle("Downloading Forma").setView(bar).setCancelable(false).create();
+  AlertDialog dialog=new AlertDialog.Builder(app).setTitle("Downloading Unreal Models").setView(bar).setCancelable(false).create();
   dialog.show();
   new Thread(()->{
    File file=new File(app.getCacheDir(),"update"+next+".apk");
@@ -78,7 +78,7 @@ final class Updates {
      get("Forma-"+next+".apk",out,96*1024*1024,percent->app.runOnUiThread(()->{
       if(!dialog.isShowing())return;
       bar.setIndeterminate(false);bar.setProgress(percent);
-      dialog.setTitle(percent>=100?"Verifying update…":"Downloading Forma · "+percent+"%");
+      dialog.setTitle(percent>=100?"Verifying update…":"Downloading Unreal Models · "+percent+"%");
      }));
     }
     StringBuilder actual=new StringBuilder();for(byte b:digest.digest())actual.append(String.format(Locale.US,"%02x",b&255));
