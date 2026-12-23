@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forma • Desktop Studio</title><link rel="icon" href="/icon.webp">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121215;color:#f7f7f8;font:14px system-ui;color-scheme:dark}
+#gate{min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#321822,transparent 65%)}
+#gate form{width:min(390px,95vw);padding:32px;border:1px solid #353741;border-radius:15px;background:#191a1f;box-shadow:0 20px 90px #0006}
+#gate img{border-radius:16px}#gate h1{font-size:26px;margin:18px 0 4px}#gate p{color:#b8bac5;margin:0 0 26px}
+#gate input,#gate button{width:100%;display:block;padding:13px;border-radius:7px;color:white;background:#101115;border:1px solid #353741;margin:8px 0 16px;font:inherit}
+#gate button{background:#d71938;border:none;font-weight:bold;cursor:pointer}#gate button:hover{background:#ef304b}
+#gate progress{width:100%;accent-color:#ff5364}#gate output{font-size:13px;color:#ffc3cd}#gate[hidden]{display:none}
+</style>
+<main id="gate"><form><img src="/icon.webp" alt="" width="70" height="70"><h1>Forma Desktop</h1><p>Sign in to open your 3D workspace.</p>
+<label>Forma access key<input type="password" required placeholder="F30-…" autocomplete="off" spellcheck="false"></label>
+<button>Open Studio</button><progress hidden max="100"></progress><output role="status"></output></form></main>
+<script type="module" src="/login.js"></script></html>

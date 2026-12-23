@@ -13,6 +13,10 @@
   <a href="https://forma-download.forma-studio-68e629.workers.dev/">Version and checksum</a>
 </p>
 
+## Desktop
+
+[Open the desktop setup guide](desktop/README.md) for the local desktop editor with draggable panels. Keep this repository and the desktop package private.
+
 ## Get started
 
 1. On Android 9 or newer, download and open the APK.
