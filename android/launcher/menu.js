@@ -1,8 +1,8 @@
 (()=>{
  const $=s=>document.querySelector(s)
- const titles={new:'New project',open:'Open project',import:'Import model',cube:'Cube',parts:'Roblox parts',sphere:'Sphere',empty:'Empty project',connect:'MCP connections'}
+ const titles={new:'New project',open:'Open project',import:'Import model',cube:'Cube',parts:'Roblox parts',sphere:'Sphere',empty:'Empty project'}
  function gate(action){
-  $('#landing').hidden=$('footer').hidden=!!action
+  $('#landing').hidden=!!action
   $('#gate').hidden=!action
   $('#access').value='';$('#access').type='password';$('#reveal').textContent='Show'
   $('#intent').dataset.action=action

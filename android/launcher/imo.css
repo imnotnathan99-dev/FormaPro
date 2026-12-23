@@ -2,26 +2,24 @@
 @font-face{font-family:UM;src:url(fonts/Minecraft-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:#030304;color:#f6f6f6;font:14px UM,system-ui,sans-serif;color-scheme:dark;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center}
+body{padding-bottom:36px;margin:0;background:#030304;color:#f6f6f6;font:14px UM,system-ui,sans-serif;color-scheme:dark;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center}
 #earth{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#0007,transparent 60%),linear-gradient(#0000 30%,#02040a25 55%,#01020aa6),url(earth.webp) center top/cover no-repeat,#000}
 @media(max-aspect-ratio:1/1){#earth{background:linear-gradient(transparent 35%,#000a 75%,black),url(earth.webp) center 30%/auto 61% no-repeat,#000}}
 #mark{mix-blend-mode:screen}
-header,footer,.caption{text-shadow:0 1px 4px black}
+header,.caption{text-shadow:0 1px 4px black}
 nav button:hover,nav button:focus-visible,.field:focus-within{border-color:#ec3049}
 #new:hover,#go:hover{filter:brightness(1.12)}
 
 button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;background:none;border:none;padding:0;touch-action:manipulation}
 button:focus-visible,a:focus-visible{outline:2px solid #ff415b}
-header,footer{display:flex;justify-content:space-between;align-items:center;width:100%;padding:0 3vw;font-size:12px;min-height:36px;color:#bcbcc1}
-header span{letter-spacing:.13em}header i{color:#ff415b;margin:0 4px}
-footer button:first-child:before{content:'';display:inline-block;width:6px;height:6px;background:#ff2e4e;margin-right:7px;border-radius:50%}
+header{display:flex;justify-content:flex-end;align-items:center;width:100%;padding:0 3vw;font-size:12px;min-height:36px;color:#bcbcc1}
 main{text-align:center;margin:auto;width:min(92%,870px);padding:14px 0}
 #mark{width:clamp(64px,12vh,115px);display:block;margin:auto;border-radius:22%}
 h1{font-size:clamp(31px,min(6.6vw,8.2vh),72px);line-height:1.13;letter-spacing:0;font-weight:400;text-shadow:0 2px 2px #000,0 2px 15px #000;margin:5px 0 24px;transform:none}
 strong{font-weight:700}
 nav,#templates{display:flex;align-items:center;justify-content:center;gap:12px}
-nav button,#go,dialog button{background:#101219ea;border:1px solid #343435;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 17px;height:43px;font-weight:400;white-space:nowrap}
-#new,#go,dialog button{background:linear-gradient(#f32c46,#c30928);color:#fff;border-color:#ff5269;box-shadow:0 3px 18px #c0002540}
+nav button,#go{background:#101219ea;border:1px solid #343435;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 17px;height:43px;font-weight:400;white-space:nowrap}
+#new,#go{background:linear-gradient(#f32c46,#c30928);color:#fff;border-color:#ff5269;box-shadow:0 3px 18px #c0002540}
 nav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7}
 .caption{display:flex;align-items:center;gap:14px;margin:30px auto 13px;justify-content:center;color:#bbb;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .caption:before,.caption:after{content:"";height:1px;width:12%;background:#ffffff26}
@@ -31,8 +29,7 @@ nav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7}
 #templates svg{display:block;width:100%;height:clamp(65px,15vh,120px)}
 #templates b,#templates small{display:block;padding:0 10px}
 #templates small{color:#a6a6ab;margin-top:3px;font-size:12px}
-#gate,dialog{margin:auto;width:min(92%,372px);padding:23px;background:#121214f7;border:1px solid #38383a;border-radius:14px}
-dialog::backdrop{background:#000b}
+#gate{margin:auto;width:min(92%,372px);padding:23px;background:#121214f7;border:1px solid #38383a;border-radius:14px}
 #back,#reveal{font-size:13px;color:#ff7187}
 h2{font-weight:500;margin:14px 0;font-size:23px}
 .field,.line{display:flex;align-items:center;justify-content:space-between}
@@ -46,7 +43,8 @@ input{font:15px UM,monospace;flex:1;width:0;height:43px;color:white;background:n
 #track:not([aria-valuenow]) div{animation:run 1.3s infinite alternate}
 @keyframes run{to{transform:translateX(184%)}}
 @media(max-height:520px){
- header,footer{min-height:26px;font-size:11px}
+ body{padding-bottom:26px}
+ header{min-height:26px;font-size:11px}
  main{padding:0;width:min(88%,740px)}
  #mark{width:clamp(40px,14vh,70px)}
  h1{margin:2px 0 12px}
