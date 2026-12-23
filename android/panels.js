@@ -181,18 +181,18 @@ function installDocks(css){
  if(document.getElementById('forma-desktop'))return
  const homeStyle=document.createElement('style')
  homeStyle.textContent=`
- :root{--a:#ff8a36!important;--bg:#080809!important;--h:#151516!important;--p:#181819!important;--bd:#343435!important}
- html body,html body :is(button,input,select,dialog,header,footer,nav){font-family:system-ui,sans-serif!important;accent-color:#ff8632!important}
- #home{background:radial-gradient(ellipse at 50% -30%,#31241c,transparent 64%),#070708!important;color:#eee!important}
+ :root{--a:#ec183b!important;--bg:#080809!important;--h:#151516!important;--p:#181819!important;--bd:#343435!important}
+ html body,html body :is(button,input,select,dialog,header,footer,nav){font-family:IMO,system-ui,sans-serif!important;accent-color:#ec183b!important}
+ #home{background:linear-gradient(#0005,#040611cf),url(earth.webp) center/cover fixed,#000!important;color:#eee!important}
  #home .hw{max-width:1100px!important;padding:0 4vw 24px!important;margin:auto}
  #home .hh{background:#101011!important;height:42px!important;padding:6px 8px!important}
  #home .hero{background:none!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:10px!important;text-align:center;padding:12px!important;margin:0!important;border:none!important}
- #home .hero h1{font:400 clamp(21px,4.7vw,42px) system-ui!important;letter-spacing:-.045em;margin:0!important}
+ #home .hero h1{font:400 clamp(21px,4.7vw,42px) IMO,system-ui!important;letter-spacing:0;margin:0!important}
  #home .hero p,#home .hero small,#home .me,#home .hf,#home #hthm{display:none!important}
  #home .hs{margin:7px 0 12px!important}
  #home .fc,#home .fe,body dialog{background:#151516!important;border:1px solid #333!important;border-radius:10px!important}
  #home button{min-height:30px!important;box-shadow:none!important;font-size:12px!important}
- html body #home button.pri,html body button.primary,html body button.active{background:#ff8736!important;color:#1a0d04!important;border-color:#ff8b39!important}
+ html body #home button.pri,html body button.primary,html body button.active{background:#cf1230!important;color:#ffffff!important;border-color:#f8405b!important}
  #home .hq{display:flex;gap:8px;justify-content:center}
  #home .fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(176px,100%),1fr));gap:10px}
  `

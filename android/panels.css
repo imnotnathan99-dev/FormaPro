@@ -17,18 +17,18 @@
 .android article{z-index:1}
 .android .title{background:#202227}
 .android .restore{background:#33343a}
-:host{--red:#ff882e;--line:#313133;--raised:#151516;--muted:#a7a7ab;--ink:#f3f3f4}
+:host{--red:#ec183b;--line:#313133;--raised:#151516;--muted:#a7a7ab;--ink:#f3f3f4}
 :host([hidden]){display:none!important}
-.android.app{font:11px/1.2 system-ui,sans-serif;color:#eee;letter-spacing:.005em}
+.android.app{font:11px/1.2 IMO,system-ui,sans-serif;color:#eee;letter-spacing:.005em}
 .android nav,.android .tabs,.android footer{background:#0c0c0d}
 .android article{background:#131314}
-.android .tabs b,.android .ribbon .active svg,.android .body button.selected svg{color:#ff913f}
+.android .tabs b,.android .ribbon .active svg,.android .body button.selected svg{color:#ff4963}
 .android nav{min-height:24px;height:24px}
 .android nav button,.android .tabs button{min-height:22px;padding:3px 7px}
 .android nav img{width:19px;height:19px}
 .android .tabs{height:25px}
 .android .tabs button:last-child{font-size:10px}
-.android .tabs .on,.android .ribbon .active,.android button.inspected{background:#382619}
+.android .tabs .on,.android .ribbon .active,.android button.inspected{background:#431521}
 .android .ribbon{padding:1px 3px;gap:2px}
 .android .ribbon button{font-size:10px;padding:2px 6px;min-width:44px;gap:2px}
 .android .ribbon svg{width:16px;height:16px}
@@ -43,9 +43,9 @@
 .android .body input{min-height:24px;font-size:11px}
 .android .prop{font-size:10px}
 .android aside{top:24px;background:#181819}
-.android .expand,.android .restore{color:#ffd5b8;background:#372519}
-.android .guide{background:#ff88352a;border-color:#ff913f}
+.android .expand,.android .restore{color:#ffdce2;background:#431521}
+.android .guide{background:#ff18382a;border-color:#ff4963}
 .android .sx,.android .sy{background:#2b2b2d}
-.android .floating .corner{border-right-color:#ff913f;border-bottom-color:#ff913f}
-.android .busy .sx,.android .busy .sy{background:#da722d}
+.android .floating .corner{border-right-color:#ff4963;border-bottom-color:#ff4963}
+.android .busy .sx,.android .busy .sy{background:#d71938}
 @media(max-width:580px){.android nav button{padding:3px 5px}.android .expand{font-size:0}.android .tabs b{display:none}}

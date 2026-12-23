@@ -1,4 +1,4 @@
-# Unreal Models Android 1.45
+# Unreal Models Android 1.46
 
 Private project. Only distribute out/Forma.apk and update.json. Never distribute the signing backup, runtime, or private project. The encrypted editor is the supplied Forma 1.35 bundle. Its unencrypted source is not part of this project.
 
@@ -56,3 +56,7 @@ The Android workspace opens with the desktop ribbon and docked panels. The origi
 ## 1.45
 
 The launcher now starts at the Unreal Models menu. Each opening of the protected workspace requires a key. Existing project storage and Android package identity are preserved. The touch navigation zone follows the renderer bounds. Use View for camera settings, and MCP for connector settings and tool discovery. Keep the connector URL private. Run node gateway/test-mcp.mjs from the repository root for an isolated protocol test.
+
+## 1.46
+
+The launcher bundles earth.webp and the supplied regular and bold Minecraft web fonts. Red accents are applied to launcher, workspace and loading controls. The model colors and launcher icon are unchanged.

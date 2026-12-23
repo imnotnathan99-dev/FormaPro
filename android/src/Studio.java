@@ -19,7 +19,7 @@ public class Studio extends Activity{
  File temp;OutputStream stream;long count;boolean saving;
  void toast(String message){Toast.makeText(this,message,Toast.LENGTH_LONG).show();}
  InputStream streamFor(String path)throws IOException{
-  if(path.equals("cover.webp")||path.equals("meadow.webp"))return getAssets().open("meadow.webp");
+  if(path.equals("cover.webp")||path.equals("meadow.webp"))return getAssets().open("earth.webp");
   if(path.equals("F-512.png"))return getResources().openRawResource(R.drawable.forma);
   InputStream installed=assets.open(path);
   return installed!=null?installed:getAssets().open(path);
@@ -78,7 +78,7 @@ public class Studio extends Activity{
   TextView title=new TextView(this);title.setText("Opening Unreal Models…");title.setTextColor(0xffffffff);
   title.setGravity(Gravity.CENTER);title.setTextSize(18);box.addView(title);
   ProgressBar bar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
-  bar.setIndeterminate(true);bar.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(0xffff8637));
+  bar.setIndeterminate(true);bar.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(0xffed2042));
   box.addView(bar,new LinearLayout.LayoutParams(Math.min(720,(int)(view.getWidth()*.72)),-2));
   curtain=box;frame.addView(box,new FrameLayout.LayoutParams(-1,-1));
   int id=launchId;

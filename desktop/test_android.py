@@ -24,9 +24,9 @@ runtime=zipfile.ZipFile('../android/release/runtime-140.zip')
 bundle='window.encrypted="'+b64(iv+AESGCM(key).encrypt(iv,sample,None))+'"'
 def intercept(route):
  u=urlparse(route.request.url);f=u.path[1:]
- if f=='workspace-145':return route.fulfill(body=__import__('subprocess').check_output(['python3','../android/workspace.py']),content_type='application/json',headers={'Access-Control-Allow-Origin':'https://appassets.androidplatform.net','Access-Control-Allow-Headers':'X-Forma-Session'})
+ if f=='workspace-146':return route.fulfill(body=__import__('subprocess').check_output(['python3','../android/workspace.py']),content_type='application/json',headers={'Access-Control-Allow-Origin':'https://appassets.androidplatform.net','Access-Control-Allow-Headers':'X-Forma-Session'})
  if f=='unlock':
-  assert u.query=='build=145'
+  assert u.query=='build=146'
   return route.fulfill(json=dict(payload=b64(key),project='test',session='sample',route='mock'),headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'})
  if f=='mock':
   assert route.request.post_data_json['method']=='tools/list'
@@ -45,6 +45,8 @@ with sync_playwright() as pw:
  p.add_init_script("window.prompt=(cmd)=>{if(cmd==='forma:install')return 'ready';return 'ok'}")
  p.goto('https://appassets.androidplatform.net/index.html')
  assert p.locator('#access').is_hidden()
+ assert p.evaluate("document.fonts.check('14px UM') && getComputedStyle(document.body).fontFamily.startsWith('UM')")
+ assert p.evaluate("getComputedStyle(document.getElementById('earth')).backgroundImage.includes('earth.webp')")
  p.tap('#new');assert p.locator('#access').is_visible()
  p.fill('#access','bad');p.tap('#go');assert 'full F30' in p.locator('#note').inner_text()
  p.tap('#back');p.tap('#new')

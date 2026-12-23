@@ -11,7 +11,7 @@ import android.content.Context;
 final class Assets {
  static final String HASH="ed6ed20c4887f192f1b92f8838b44c05e0e353a5697cc4d6a803f6a3583df2ba";
  static final int SIZE=2911233;
- static final String URL140="https://forma-private.forma-studio-68e629.workers.dev/unlock?build=145&files=140";
+ static final String URL140="https://forma-private.forma-studio-68e629.workers.dev/unlock?build=146&files=140";
  private final File pack;
  private volatile ZipFile active;
  private volatile String progress="idle";

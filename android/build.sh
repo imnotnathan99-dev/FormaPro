@@ -7,7 +7,8 @@ key=${SIGNING:-../signing}
 mkdir -p out
 d=$(mktemp -d)
 trap 'rm -rf "$d"' EXIT
-cp -R launcher "$d/ui"
+mkdir "$d/ui"
+cp -R launcher/fonts launcher/*.css launcher/*.html launcher/*.js launcher/earth.webp "$d/ui/"
 python3 workspace.py "$d/ui/index.html"
 "$tools/aapt2" compile --dir res -o "$d/res.zip"
 "$tools/aapt2" link --java "$d" -I "$jar" --manifest AndroidManifest.xml -A "$d/ui" -o "$d/base.apk" "$d/res.zip"
