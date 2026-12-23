@@ -1,6 +1,6 @@
 export function docks(area,view,items){
  const touch=area.closest('.android')!==null
- const store=touch?'forma.android.layout.1':'forma.desktop.layout.1',names=Object.keys(items),sides=['left','right','bottom']
+ const store=touch?'forma.android.layout.144':'forma.desktop.layout.1',names=Object.keys(items),sides=['left','right','bottom']
  const defaults=()=>({left:['Toolbox'],right:['Explorer','Properties'],bottom:[],floating:{},size:touch?{left:146,right:174,bottom:106}:{left:224,right:285,bottom:165},weights:{}})
  let state=defaults(),drag,z=4
  try{

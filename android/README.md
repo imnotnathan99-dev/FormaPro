@@ -1,4 +1,4 @@
-# Forma Android 1.43
+# Forma Android 1.44
 
 Private project. Only distribute out/Forma.apk and update.json. Never distribute the signing backup, runtime, or private project. The encrypted editor is the supplied Forma 1.35 bundle. Its unencrypted source is not part of this project.
 
@@ -48,3 +48,7 @@ To test the APK shell, build Android first, then run python3 test_android.py fro
 ## Studio 1.43
 
 The launcher writes the editor once to the main WebView. The session-gated extension attaches a Shadow DOM layer for optional docks. Keep the original menus and renderer in place. The launcher no longer starts the desktop shell inside Android. The test scene includes its own toolbar and checks for duplicate controls and frames.
+
+## Studio 1.44
+
+The Android workspace opens with the desktop ribbon and docked panels. The original scene renderer stays in its own document with its event handlers. The desktop controls use a shadow root and position the renderer in the space between the panels. There is no Android iframe or alternate toolbar. The launcher requires the authenticated workspace and verifies it before opening. Run the Chromium fixture in desktop/test_android.py to test the interface with a synthetic scene and simulated commands.

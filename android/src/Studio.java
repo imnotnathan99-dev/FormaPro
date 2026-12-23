@@ -11,39 +11,6 @@ import java.util.*;
 public class Studio extends Activity{
  static final String BASE="https://appassets.androidplatform.net/";
  Roblox roblox;
- HorizontalScrollView ribbon;
- int dp(int x){return Math.round(x*getResources().getDisplayMetrics().density);}
- void hideRibbon(){
-  if(ribbon==null)return;
-  frame.removeView(ribbon);ribbon=null;
-  view.setLayoutParams(new FrameLayout.LayoutParams(-1,-1));
- }
- void showRibbon(){
-  if(ribbon!=null)return;
-  int height=dp(43);
-  FrameLayout.LayoutParams area=new FrameLayout.LayoutParams(-1,-1);area.topMargin=height;view.setLayoutParams(area);
-  ribbon=new HorizontalScrollView(this);ribbon.setHorizontalScrollBarEnabled(false);
-  ribbon.setFillViewport(true);ribbon.setBackgroundColor(0xff15161b);
-  LinearLayout bar=new LinearLayout(this);bar.setGravity(Gravity.CENTER_VERTICAL);
-  android.graphics.Typeface face=android.graphics.Typeface.create("sans-serif-medium",android.graphics.Typeface.NORMAL);
-  ImageView icon=new ImageView(this);icon.setImageResource(R.drawable.forma);icon.setPadding(dp(5),dp(5),dp(5),dp(5));
-  icon.setContentDescription("Hide ribbon");icon.setOnClickListener(v->hideRibbon());
-  bar.addView(icon,new LinearLayout.LayoutParams(height,height));
-  for(String label:new String[]{"Home","Model","View","Export","Roblox"}){
-   TextView item=new TextView(this);item.setTypeface(face);item.setText(label);item.setGravity(Gravity.CENTER);
-   item.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP,13);
-   item.setTextColor(label.equals("Roblox")?0xffff6478:0xfff7f7f8);
-   item.setPadding(dp(8),0,dp(8),0);
-   item.setOnClickListener(v->{
-    for(int i=1;i<bar.getChildCount();i++)bar.getChildAt(i).setBackgroundColor(0);
-    item.setBackgroundColor(0xff42303a);
-    view.evaluateJavascript("window.formaStudioTab&&window.formaStudioTab('"+label+"')",null);
-   });
-   bar.addView(item,new LinearLayout.LayoutParams(-2,-1,1f));
-  }
-  ribbon.addView(bar,new HorizontalScrollView.LayoutParams(-2,-1));
-  frame.addView(ribbon,new FrameLayout.LayoutParams(-1,height,Gravity.TOP));
- }
  @Override protected void onNewIntent(Intent incoming){
   super.onNewIntent(incoming);
   if(Intent.ACTION_VIEW.equals(incoming.getAction()))roblox.callback(incoming.getData());
@@ -143,7 +110,7 @@ public class Studio extends Activity{
   view.setBackgroundColor(0xff0d0d11);
   view.setWebViewClient(new WebViewClient(){
    @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){
-    hideRibbon();
+
     if(url.startsWith(BASE+"index.html"))roblox.logout();
    }
    public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
@@ -181,9 +148,8 @@ public class Studio extends Activity{
     if(!url.startsWith(BASE)||!message.startsWith("forma:"))return false;
     try{
      boolean launcher=(BASE+"index.html").equals(url.split("[?#]",2)[0]);
-     if(launcher&&message.equals("forma:classic")){toast("Desktop panels unavailable. Opening the original editor.");result.confirm("ok");return true;}
      if(launcher&&message.equals("forma:ribbon")){result.confirm("ok");return true;}
-     if(launcher&&message.equals("forma:collapse")){hideRibbon();toast("Press Back to restore the ribbon");result.confirm("ok");return true;}
+     if(launcher&&message.equals("forma:collapse")){view.post(()->view.evaluateJavascript("window.formaToggleStudio?.()",null));result.confirm("ok");return true;}
      if(launcher&&message.equals("forma:updates")){updates.check(true);result.confirm("ok");return true;}
      if(launcher&&message.equals("forma:account")){result.confirm(roblox.account());return true;}
      if(launcher&&message.equals("forma:login")){result.confirm("ok");view.post(roblox::login);return true;}
@@ -243,11 +209,8 @@ public class Studio extends Activity{
   }
  }
  @Override public void onBackPressed(){
-  new AlertDialog.Builder(this).setTitle("Forma").setItems(new String[]{"Resume","Check for updates","Home (leave current project)","Exit","Show / hide docks"},(d,w)->{
-   if(w==4){
-    if(ribbon!=null)hideRibbon();
-    else view.evaluateJavascript("window.formaToggleStudio?(window.formaToggleStudio(),null):typeof window.formaStudioTab==='function'",x->{if("true".equals(x))showRibbon();else if("false".equals(x))toast("Open the editor first");});
-   }
+  new AlertDialog.Builder(this).setTitle("Forma").setItems(new String[]{"Resume","Check for updates","Home (leave current project)","Exit","Toggle full viewport"},(d,w)->{
+   if(w==4)view.evaluateJavascript("window.formaToggleStudio?.()",null);
    if(w==1)updates.check(true);
    if(w==2||w==3)new AlertDialog.Builder(this).setMessage("Unsaved changes may be lost. Continue?").setNegativeButton("Cancel",null).setPositiveButton("Continue",(a,i)->{if(w==2){clearCurtain();view.loadUrl(BASE+"index.html?retry=1");}else finish();}).show();
   }).show();

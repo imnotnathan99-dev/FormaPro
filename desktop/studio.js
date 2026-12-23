@@ -1,5 +1,6 @@
 export async function start(root,html,account,android=false){
- const $=s=>document.querySelector(s)
+ const surface=android?root:document
+ const $=s=>surface.querySelector(s)
  const add=(parent,tag,text='',cls='')=>{
   const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el
  }
@@ -15,6 +16,9 @@ export async function start(root,html,account,android=false){
   Redo:'M20 10H10a6 6 0 0 0 0 12m5-17 5 5-5 5',
   Move:'M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3m14 0 3-3-3-3M9 19l3 3 3-3',
   Rotate:'M4 12a8 8 0 1 0 3-6L4 9M4 3v6h6',
+  Grid:'M3 3h18v18H3z M3 9h18M3 15h18M9 3v18M15 3v18',
+  Snap:'M4 3v10a8 8 0 0 0 16 0V3h-5v10a3 3 0 0 1-6 0V3z M4 7h5m6 0h5',
+  Multi:'M3 8h13v13H3z M8 8V3h13v13h-5',
   Scale:'M3 13h8v8H3z M13 11l8-8m-7 0h7v7',
   Select:'M4 3l16 10-7 1-4 7z',
   Reset:'M3 4h18v16H3zM15 4v16m0-8h6',
@@ -33,13 +37,13 @@ export async function start(root,html,account,android=false){
   return b
  }
  if(!android)$('#gate').hidden=true
- const app=add(document.body,'main','','app')
+ const app=add(android?root:document.body,'main','','app')
  app.innerHTML=`<nav><img src="/icon.webp" width="21" height="21"><span>Forma Studio</span></nav>
  <div class="tabs"><b>FORMA</b></div><div class="ribbon"></div>
- <div class="area"><section><div class="title"><span>Workspace</span></div><iframe title="Forma editor" allow="fullscreen; clipboard-write"></iframe></section></div>
+ <div class="area"><section><div class="title"><span>Workspace</span></div>${android?'<div class="render-slot"></div>':'<iframe title="Forma editor" allow="fullscreen; clipboard-write"></iframe>'}</section></div>
  <footer><span>Opening editor…</span><span>Desktop</span></footer><aside hidden></aside>`
  if(android){
-  document.body.style.cssText='margin:0;overflow:hidden;background:#121215'
+  app.style.color='#f7f7f8'
   app.classList.add('android')
   $('nav img').src='F-512.png'
  }
@@ -65,24 +69,21 @@ export async function start(root,html,account,android=false){
   if(body.Output.childElementCount>150)body.Output.firstChild.remove()
   body.Output.scrollTop=body.Output.scrollHeight
  }
- if(!android)await new Promise(resolve=>{frame.onload=resolve;frame.src=root+"frame.html"})
- const w=frame.contentWindow,doc=frame.contentDocument
+ let w
+ if(android){
+  w=connectRenderer($('.render-slot'))
+  window.formaToggleStudio=()=>app.classList.toggle('focus')
+ }else{
+ await new Promise(resolve=>{frame.onload=resolve;frame.src=root+"frame.html"})
+ w=frame.contentWindow
+ const doc=frame.contentDocument
  doc.open();w.fpass=account
  const originalPrompt=w.prompt.bind(w)
  w.prompt=(cmd,...args)=>{
   if(!String(cmd).startsWith('forma:'))return originalPrompt(cmd,...args)
   if(cmd==='forma:ribbon')return 'ok'
-  if(android){
-   if(cmd==='forma:collapse'){fold=true;render();return 'ok'}
-   return window.prompt(cmd,...args)
-  }
   if(cmd!=='forma:account')log('This action requires Forma for Android.')
   return ''
- }
- if(android){
-  window.formaCloudMessage=msg=>w.formaCloudMessage?.(msg)
-  window.formaStudioTab=name=>w.formaStudioTab?.(name)
-  window.formaToggleStudio=()=>app.classList.toggle('focus')
  }
  const bridge=`<script>
  window.desktopScene=()=>{
@@ -96,6 +97,7 @@ export async function start(root,html,account,android=false){
  const page=/<head[^>]*>/i.test(html)?html.replace(/<head[^>]*>/i,m=>m+base):base+html
  doc.write(page+(android?'<link rel="stylesheet" href="safe.css">':'')+'<link rel="stylesheet" id="imo-editor-style" href="editor.css">'+bridge+extra)
  doc.close()
+ }
  let inspected,previous='',selection='',commands=[],cmdKey='',tab='Home',fold=false
  const actions=()=>Object.entries(panels).map(([n])=>[n,()=>{dock.toggle(n);render()},n,!!dock.loc(n)])
  const full=android?['Viewport',()=>window.formaToggleStudio(),'Fullscreen']:['Fullscreen',()=>document.fullscreenElement?document.exitFullscreen():app.requestFullscreen().catch(()=>log('Fullscreen unavailable')),'Fullscreen']
@@ -104,14 +106,15 @@ export async function start(root,html,account,android=false){
  const exportAction=['Export RBXM',studio('Export'),'Export']
  function group(name){
   const filter=re=>commands.filter(([s])=>re.test(s))
+  if(android&&w.extraTabs().includes(name))return w.tabActions(name)
   switch(name){
    case 'File':return [...(android?[['Roblox',studio('Roblox'),'Model'],['Check for updates',()=>window.prompt('forma:updates',''),'Import']]:[]),...filter(/^(open|save|import|new project|export)/i),exportAction]
    case 'Edit':return filter(/^(undo|redo|cut|copy|paste|duplicate|delete|select|group|ungroup)/i)
-   case 'Model':return [...filter(/^(select|move|scale|rotate|part|add|insert|group|ungroup|duplicate|align)/i),['Model tools',studio('Model'),'Model']]
+   case 'Model':return [...filter(/^(select|move|scale|rotate|part|add|insert|group|ungroup|duplicate|align)/i),exportAction]
    case 'Window':return [...actions(),reset,full]
    case 'View':return [...filter(/^(grid|snap|focus|camera|perspective|wireframe|frame)/i),...group('Window')]
    case 'Help':return [['How to dock panels',()=>{if(!dock.loc('Output'))dock.toggle('Output');log('Drag a title to an edge to dock, or release over the viewport to float. Drag borders to resize. Esc cancels. Window → Reset layout restores defaults.');render()}]]
-   default:return [...filter(/^(undo|redo|select|move|scale|rotate|add part|import)/i),...actions().slice(0,3),exportAction,...(android?[['Roblox',studio('Roblox'),'Model']]:[]),full]
+   default:return [...['Select','Move','Scale','Rotate','Undo','Redo','Snap','Grid','Multi','Part','Add Part','Shapes','Import'].map(n=>commands.find(([label])=>label.toLowerCase()===n.toLowerCase())).filter(Boolean),...actions().slice(0,3),exportAction,...(android?[['Roblox',studio('Roblox'),'Model']]:[]),full]
   }
  }
  function render(){
@@ -131,10 +134,13 @@ export async function start(root,html,account,android=false){
    expand.className='expand'
   }
   tabs.querySelectorAll('button').forEach(b=>b.remove())
-  for(const n of ['Home','Model','View'])button(tabs,n,()=>{tab=n;fold=false;render()}).classList.toggle('on',n===tab)
+  for(const n of ['Home','Model',...(android?w.extraTabs():[]),'View'])button(tabs,n,()=>{tab=n;fold=false;if(android)w.chooseTab(n);render();ribbon.scrollLeft=0}).classList.toggle('on',n===tab)
   button(tabs,fold?'Show ribbon':'Hide ribbon',()=>{fold=!fold;render()})
   ribbon.replaceChildren();ribbon.hidden=fold
-  for(const [name,run,key,active] of group(tab))button(ribbon,name,run,key).classList.toggle('active',!!active)
+  for(const [name,run,key,active] of group(tab)){
+   const b=button(ribbon,name,run,key)
+   b.classList.toggle('active',!!active)
+  }
   body.Toolbox.replaceChildren()
   for(const [label,list] of [['Project',group('File')],['Model',group('Model')],['Edit',group('Edit')],['More',commands.filter(c=>!['File','Model','Edit'].some(g=>group(g).includes(c)))]]){
    if(!list.length)continue
@@ -142,18 +148,18 @@ export async function start(root,html,account,android=false){
    for(const [name,run,key] of list)button(body.Toolbox,name,run,key)
   }
  }
- document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target)&&!nav.contains(e.target))menu.hidden=true})
+ document.addEventListener('pointerdown',e=>{if(!e.composedPath().includes(menu)&&!e.composedPath().includes(nav))menu.hidden=true})
  window.addEventListener('blur',()=>menu.hidden=true)
  document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.hidden=true})
  function refresh(){
   let scene
   try{
    const list=Object.values(w.desktopMenus?.()||{}).flat().filter(c=>Array.isArray(c)&&typeof c[0]==='string'&&typeof c[2]==='function'&&!/IMO Studio · RBXM/.test(c[0]))
-   const key=JSON.stringify(list.map(c=>c[0]))
-   if(key!==cmdKey){
-    cmdKey=key
+   const key=JSON.stringify([list.map(c=>c[0]),android?w.extraTabs():[]])
+   if(android||key!==cmdKey){
+    const changed=cmdKey!==key;cmdKey=key
     commands=Array.from(new Map(list.map(([label,,run])=>[label,[label,()=>{run();log(label)},label.split(' ')[0]]])).values())
-    render()
+    if(changed)render()
    }
    scene=w.desktopScene?.()
   }catch{return}
