@@ -7,8 +7,10 @@ key=${SIGNING:-../signing}
 mkdir -p out
 d=$(mktemp -d)
 trap 'rm -rf "$d"' EXIT
+cp -R launcher "$d/ui"
+python3 workspace.py "$d/ui/index.html"
 "$tools/aapt2" compile --dir res -o "$d/res.zip"
-"$tools/aapt2" link --java "$d" -I "$jar" --manifest AndroidManifest.xml -A launcher -o "$d/base.apk" "$d/res.zip"
+"$tools/aapt2" link --java "$d" -I "$jar" --manifest AndroidManifest.xml -A "$d/ui" -o "$d/base.apk" "$d/res.zip"
 javac --release 8 -cp "$jar" -d "$d" src/*.java "$d/studio/imo/forma/R.java"
 "$tools/d8" --min-api 28 --lib "$jar" --output "$d" "$d"/studio/imo/forma/*.class
 (cd "$d"; zip -q base.apk classes.dex)

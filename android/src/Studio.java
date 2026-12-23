@@ -181,6 +181,7 @@ public class Studio extends Activity{
     if(!url.startsWith(BASE)||!message.startsWith("forma:"))return false;
     try{
      boolean launcher=(BASE+"index.html").equals(url.split("[?#]",2)[0]);
+     if(launcher&&message.equals("forma:classic")){toast("Desktop panels unavailable. Opening the original editor.");result.confirm("ok");return true;}
      if(launcher&&message.equals("forma:ribbon")){showRibbon();result.confirm("ok");return true;}
      if(launcher&&message.equals("forma:collapse")){hideRibbon();toast("Press Back to restore the ribbon");result.confirm("ok");return true;}
      if(launcher&&message.equals("forma:updates")){updates.check(true);result.confirm("ok");return true;}
@@ -242,10 +243,10 @@ public class Studio extends Activity{
   }
  }
  @Override public void onBackPressed(){
-  new AlertDialog.Builder(this).setTitle("Forma").setItems(new String[]{"Resume","Check for updates","Home (leave current project)","Exit",ribbon==null?"Show studio ribbon":"Hide studio ribbon"},(d,w)->{
+  new AlertDialog.Builder(this).setTitle("Forma").setItems(new String[]{"Resume","Check for updates","Home (leave current project)","Exit","Toggle studio controls"},(d,w)->{
    if(w==4){
     if(ribbon!=null)hideRibbon();
-    else view.evaluateJavascript("typeof window.formaStudioTab==='function'",x->{if("true".equals(x))showRibbon();else toast("Open the editor first");});
+    else view.evaluateJavascript("window.formaToggleStudio?(window.formaToggleStudio(),null):typeof window.formaStudioTab==='function'",x->{if("true".equals(x))showRibbon();else if("false".equals(x))toast("Open the editor first");});
    }
    if(w==1)updates.check(true);
    if(w==2||w==3)new AlertDialog.Builder(this).setMessage("Unsaved changes may be lost. Continue?").setNegativeButton("Cancel",null).setPositiveButton("Continue",(a,i)->{if(w==2){clearCurtain();view.loadUrl(BASE+"index.html?retry=1");}else finish();}).show();

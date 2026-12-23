@@ -1,23 +1,26 @@
 export function docks(area,view,items){
- const store='forma.desktop.layout.1',names=Object.keys(items),sides=['left','right','bottom']
- const defaults=()=>({left:['Toolbox'],right:['Explorer','Properties'],bottom:[],floating:{},size:{left:224,right:285,bottom:165},weights:{}})
+ const touch=area.closest('.android')!==null
+ const store=touch?'forma.android.layout.1':'forma.desktop.layout.1',names=Object.keys(items),sides=['left','right','bottom']
+ const defaults=()=>({left:['Toolbox'],right:['Explorer','Properties'],bottom:[],floating:{},size:touch?{left:146,right:174,bottom:106}:{left:224,right:285,bottom:165},weights:{}})
  let state=defaults(),drag,z=4
  try{
   const saved=JSON.parse(localStorage.getItem(store))
   if(saved&&[...sides.flatMap(k=>saved[k]),...Object.keys(saved.floating)].every(n=>names.includes(n)))state=saved
  }catch{}
  const save=()=>{try{localStorage.setItem(store,JSON.stringify(state))}catch{}}
+ let rail='right'
  const loc=n=>sides.find(s=>state[s].includes(n))||(state.floating[n]?'float':null)
  function remove(n){
   sides.forEach(s=>state[s]=state[s].filter(x=>x!==n))
   delete state.floating[n];delete state.weights[n]
  }
  function toggle(n){
+  if(touch&&area.clientWidth<580&&['left','right'].includes(loc(n))&&items[n].hidden){rail=loc(n);layout();return}
   if(loc(n))remove(n)
-  else state[n==='Toolbox'?'left':n==='Output'?'bottom':'right'].push(n)
+  else {const s=n==='Toolbox'?'left':n==='Output'?'bottom':'right';state[s].push(n);if(s!=='bottom')rail=s}
   layout();save()
  }
- const reset=()=>{state=defaults();layout();save()}
+ const reset=()=>{rail='right';state=defaults();layout();save()}
  const clamp=(n,a,b)=>Math.max(0,Math.min(b,Math.max(a,n)))
  function place(el,x,y,w,h){
   Object.assign(el.style,{left:x+'px',top:y+'px',width:Math.max(0,w)+'px',height:Math.max(0,h)+'px'})
@@ -56,9 +59,11 @@ export function docks(area,view,items){
  function layout(){
   const w=area.clientWidth,h=area.clientHeight
   handles.replaceChildren()
-  const width=s=>state[s].length?clamp(state.size[s],150,w*.44):0
+  const narrow=touch&&w<580
+  if(!state[rail].length)rail=rail==='left'?'right':'left'
+  const width=s=>state[s].length&&(!narrow||rail===s)?clamp(state.size[s],touch?112:150,w*.44):0
   L=width('left');R=width('right')
-  const factor=Math.min(1,Math.max(0,w-350)/(L+R||1))
+  const factor=Math.min(1,Math.max(0,w-(touch?Math.min(340,w*.49):350))/(L+R||1))
   L=Math.round(L*factor);R=Math.round(R*factor)
   B=state.bottom.length?clamp(state.size.bottom,85,h*.55):0
   const H=h-B
@@ -69,7 +74,7 @@ export function docks(area,view,items){
   if(B)resize(false,0,H-3,w,6,d=>state.size.bottom=bottom-d)
   for(const n of names){
    const p=items[n],f=state.floating[n]
-   p.hidden=!loc(n);p.classList.toggle('floating',!!f)
+   p.hidden=!loc(n)||(narrow&&['left','right'].includes(loc(n))&&loc(n)!==rail);p.classList.toggle('floating',!!f)
    if(f){
     const a=clamp(f.w,180,w),b=clamp(f.h,90,h)
     place(p,clamp(f.x,0,w-a),clamp(f.y,0,h-b),a,b)
@@ -77,6 +82,7 @@ export function docks(area,view,items){
   }
   for(const s of sides){
    const horizontal=s==='bottom',list=state[s],length=horizontal?w:H
+   if(narrow&&s!=='bottom'&&s!==rail)continue
    const min=Math.min(horizontal?140:66,length/list.length)
    const weights=list.map(n=>state.weights[n]||1),sum=weights.reduce((a,b)=>a+b,0)
    const free=length-min*list.length
@@ -132,7 +138,7 @@ export function docks(area,view,items){
     f.x=x-Math.min(dx,f.w-26);f.y=y-dy
     layout();drop=target(x,y)
    },()=>{
-    if(moving&&drop){remove(n);state[drop.s].splice(drop.i,0,n)}
+    if(moving&&drop){remove(n);if(drop.s!=='bottom')rail=drop.s;state[drop.s].splice(drop.i,0,n)}
    })
   }
   node('corner',p).onpointerdown=e=>{

@@ -54,3 +54,51 @@ aside button{display:block}
 .busy iframe{pointer-events:none}
 @media(max-width:760px){nav span{display:none}.tabs button{padding:0 6px}}
 .sx{z-index:3}.prop{font-size:12px;grid-template-columns:46% 54%}
+
+/* Touch layout inside the Android window's safe area. */
+body:has(.android){margin:0;overflow:hidden;background:#121215}
+.android,.android *{box-sizing:border-box}
+.android{height:100vh;height:100dvh;color:var(--ink);-webkit-tap-highlight-color:transparent;font-size:12px}
+.android .restore{display:none}
+.android .expand,.android .restore{align-items:center;gap:4px;margin-left:auto;background:#33343a}
+.android .expand{display:flex}
+.android.focus>:not(.area):not(.restore),.android.focus .area>:not(section),.android.focus .title{display:none}
+.android.focus .restore{display:flex;position:absolute;right:5px;top:4px;z-index:9;min-height:30px;opacity:.84}
+.android.focus section{inset:0!important;width:100%!important;height:100%!important}
+.android nav{padding:0 4px;overflow-x:auto;scrollbar-width:none;min-height:30px}
+.android nav span{display:none}
+.android nav button,.android .tabs button{padding:4px 8px;min-height:27px}
+.android .tabs{height:30px;gap:2px}
+.android .tabs b{margin-right:4px}
+.android .ribbon{padding:1px 4px;gap:2px;scrollbar-width:none}
+.android .ribbon button{font-size:11px;min-width:53px;padding:4px 6px;gap:2px}
+.android .ribbon svg{width:19px;height:19px}
+.android .title{height:21px}
+.android .title span{line-height:21px}
+.android header{height:31px;gap:0}
+.android header span{padding:0 5px;flex:1}
+.android header button{width:31px;height:30px}
+.android .body button,.android aside button{min-height:31px}
+.android .body button{padding:4px 6px;gap:5px}
+.android .body h4{padding:5px 6px}
+.android .body input{margin:4px;width:calc(100% - 8px);min-height:27px}
+.android .prop{display:block;font-size:11px;padding:3px 5px}
+.android .prop span{display:block;padding:1px 3px;border-right:0}
+.android .prop span:first-child{color:#a5a7ae}
+.android footer{height:18px;font-size:10px;overflow:hidden;white-space:nowrap}
+.android aside{max-width:78vw;max-height:calc(100vh - 34px)}
+.android .floating .corner{border-width:11px}
+.android .sx:before,.android .sy:before{content:"";position:absolute;inset:-5px}
+.android .sx,.android .sy{background:#353741}
+.android .sx:after,.android .sy:after{content:"";background:#8d909d;position:absolute;border-radius:3px}
+.android .sx:after{height:20px;width:2px;left:2px;top:calc(50% - 10px)}
+.android .sy:after{width:20px;height:2px;top:2px;left:calc(50% - 10px)}
+.android .busy .sx,.android .busy .sy{background:#722035}
+@media(max-width:580px){
+ .android nav button,.android .tabs button{padding:4px 5px}
+ .android nav img{display:none}
+ .android .expand{font-size:0;gap:0}
+ .android .tabs b{font-size:10px}
+}
+.android button{touch-action:manipulation}
+.android .ribbon button{padding-inline:9px}

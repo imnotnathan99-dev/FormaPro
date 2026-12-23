@@ -13,6 +13,10 @@
   <a href="https://forma-download.forma-studio-68e629.workers.dev/">Version and checksum</a>
 </p>
 
+## Android workspace
+
+Turn the phone sideways to see both sides of the workspace. Drag titles to float or dock panels. Drag the gray handles to resize them. Use **Window → Reset layout** to start over. **Viewport** hides the studio controls and **Studio** restores them. Portrait shows one side at a time. Explorer and Properties inspect scene data. Edit parts in the center.
+
 ## Desktop
 
 [Open the desktop setup guide](desktop/README.md) for the local desktop editor with draggable panels. Keep this repository and the desktop package private.
@@ -37,11 +41,11 @@ Keep a copy of the original Forma project for rigs, animations and textures. Loc
 
 | Path | Contents |
 | --- | --- |
-| [android/](android/) | Build scripts and setup for Android 1.41 |
+| [android/](android/) | Build scripts and setup for Android 1.42 |
 | [android/src/](android/src/) | Native editor shell, browser authorization, installer and updater |
 | [android/launcher/](android/launcher/) | Sign-in, download progress and loading screen |
 | [android/runtime/](android/runtime/) | Editor package files, encrypted core, exporter and studio tools |
-| [android/release/](android/release/) | Original signed 1.41 APK, update metadata and runtime archives 137 and 140 |
+| [android/release/](android/release/) | Signed 1.41 and 1.42 APKs, update metadata and runtime archives 137 and 140 |
 | [gateway/](gateway/) | Cloudflare authentication and relay source, database schema and setup |
 | [delivery/](delivery/) | Public download page, update feed and download Worker |
 

@@ -1,10 +1,10 @@
-# Forma Android 1.41
+# Forma Android 1.42
 
 Private project. Only distribute out/Forma.apk and update.json. Never distribute the signing backup, runtime, or private project. The encrypted editor is the supplied Forma 1.35 bundle. Its unencrypted source is not part of this project.
 
 ## Build
 
-Install JDK 17, Android SDK Platform 35, Android Build Tools 35.0.0, zip and Bash. Set ANDROID_HOME to the SDK. Extract the owner signing backup into a separate location. Point SIGNING at the directory containing forma.p12 and password.
+Install Python 3, JDK 17, Android SDK Platform 35, Android Build Tools 35.0.0, zip and Bash. Set ANDROID_HOME to the SDK. Extract the owner signing backup into a separate location. Point SIGNING at the directory containing forma.p12 and password.
 
     bash build.sh
 
@@ -36,3 +36,10 @@ Register a public OAuth client at https://create.roblox.com/dashboard/credential
 Roblox.java uses PKCE and a short-lived in-memory access token. If the Android process is closed while signing in, restart the flow. Reconnect after expiry. Upload is a new GLB model in the signed-in user's inventory. Sign-out clears local authorization. The app does not import Roblox cookies. No live Roblox account exchange or asset upload was performed.
 
 GLB output was checked with the Khronos validator for the sample and its selection. The RBXM sample matched the previous export. The ribbon was exercised with an editor fixture. Live encrypted editor rendering and physical Android behavior still need testing.
+
+
+## Studio 1.42
+
+Build from the repository with the sibling desktop directory present. workspace.py produces the private, session-gated panel response. The APK verifies the SHA-256 of that exact response. If it cannot be loaded the app opens the original editor. Keep the original runtime 140 unchanged. Each later UI revision needs a separate versioned panel route.
+
+To test the APK shell, build Android first, then run python3 test_android.py from desktop with the same dependencies as test_desktop.py. It uses a synthetic scene and simulated gateway responses.
