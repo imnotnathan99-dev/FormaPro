@@ -28,3 +28,23 @@ Keep your key private. Never include it in screenshots or GitHub issues.
 - **View** lets you change the theme or hide the ribbon. Press Android Back to show it again.
 
 Keep a copy of the original Forma project for rigs, animations and textures. Local exports work without Roblox sign-in.
+
+## Private project files
+
+| Path | Contents |
+| --- | --- |
+| [android/](android/) | Build scripts and setup for Android 1.41 |
+| [android/src/](android/src/) | Native editor shell, browser authorization, installer and updater |
+| [android/launcher/](android/launcher/) | Sign-in, download progress and loading screen |
+| [android/runtime/](android/runtime/) | Editor package files, encrypted core, exporter and studio tools |
+| [android/release/](android/release/) | Original signed 1.41 APK, update metadata and runtime archives 137 and 140 |
+| [gateway/](gateway/) | Cloudflare authentication and relay source, database schema and setup |
+| [delivery/](delivery/) | Public download page, update feed and download Worker |
+
+Keep this repository private. Share the Cloudflare download link with users. Signing material, access keys and production data are stored separately.
+
+## Recovery notes
+
+This is a source snapshot. It preserves the signed 1.41 release and the previous runtime for compatible installs. The 1.41 Android project was reconstructed from the 1.40 source backup and release changes. Its compiled code and resources matched the signed APK. The original repository history was unavailable.
+
+The editor core is the existing encrypted bundle. Its plaintext source was unavailable. Live Cloudflare bindings remain in place. Review the [gateway setup](gateway/README.md) before redeploying the gateway.

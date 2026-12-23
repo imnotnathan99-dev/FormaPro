@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS usage (id TEXT PRIMARY KEY, used INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS forma_keys (
+ key_no INTEGER PRIMARY KEY CHECK(key_no BETWEEN 1 AND 4),
+ enabled INTEGER NOT NULL DEFAULT 1 CHECK(enabled IN (0,1)),
+ renew_28_days INTEGER NOT NULL DEFAULT 0 CHECK(renew_28_days IN (0,1)),
+ starts_bali TEXT,
+ expires_bali TEXT
+);

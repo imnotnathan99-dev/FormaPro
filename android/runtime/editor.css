@@ -1,0 +1,12 @@
+@font-face{font-family:IMO;src:url(fonts/Minecraft-Regular.woff2)}
+@font-face{font-family:IMO;src:url(fonts/Minecraft-Bold.woff2);font-weight:700}
+/* Only style editor chrome. Leave scene colors, canvas, previews and code alone. */
+html:not(.forma-classic) body{font-family:IMO,system-ui;background-color:#0d0d11;accent-color:#d71938}
+html:not(.forma-classic) :is(header,nav,footer,aside,dialog,[role=dialog],[role=menu],[role=toolbar],.toolbar,.topbar,.menubar,.sidebar,.panel,.dock,.modal-content,.popover,.menu,.bottom-bar,#topbar,#toolbar,#sidebar,#menubar,#bottomBar,#dock,.ribbon,.tabs):not([style*="background"]){
+background-color:#191a1f!important;color:#f7f7f8!important;border-color:#353741!important;font-family:IMO,system-ui!important}
+html:not(.forma-classic) :is(nav,.menubar,#menubar,.menu-bar,.topbar,#topbar){background-color:#121215!important}
+html:not(.forma-classic) :is(button,[role=button],select,input[type=text],input[type=number]):not([class*="icon"],[class*="swatch"],[class*="color"],[style*="background"],[style*="font-family"]){
+font-family:IMO,system-ui!important;border-color:#353741!important;border-radius:6px}
+html:not(.forma-classic) :is(select,input[type=text],input[type=number],dialog button,.panel button,.modal button):not([style*="background"],[class*="color"],[class*="swatch"],.primary,.active){background-color:#2c2d33!important;color:#f7f7f8!important}
+html:not(.forma-classic) :is(button.primary,button.active,button[aria-pressed=true],[role=tab][aria-selected=true],.tool.active,.tab.active):not([style*="background"],[class*="color"],[class*="swatch"]){background-color:#d71938!important;color:white!important;border-color:#ff5464!important}
+html:not(.forma-classic) :is(button,[role=tab]):focus-visible{outline:2px solid #ff5464}

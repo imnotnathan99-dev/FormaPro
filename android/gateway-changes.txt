@@ -1,0 +1,16 @@
+Changes in the existing private Cloudflare Worker, forma-private.
+Keep all previous bindings and add the KV namespace FORMA_ASSETS.
+Insert after the login flag is declared, below the OPTIONS return.
+
+if(login&&(!/^[1-9][0-9]{0,8}$/.test(u.searchParams.get('build')||'')||Number(u.searchParams.get('build'))<137))return reply(426,{error:'Update required',minimumBuild:137,download:'https://forma-download.forma-studio-68e629.workers.dev/'})
+
+Insert after expiry validation, before the usage counter.
+
+ if(login&&u.searchParams.has('files')){
+  const revision=u.searchParams.get('files')
+  const size=revision==='137'?2906387:revision==='140'&&Number(u.searchParams.get('build'))>=140?2911233:0
+  if(!size||!req.headers.get('X-Forma-Session')||req.headers.has('X-Forma-Key'))return reply(403)
+  const archive=await env.FORMA_ASSETS.get('runtime-'+revision,'arrayBuffer')
+  if(!archive||archive.byteLength!==size)return reply(503)
+  return new Response(archive,{headers:{...cors,'Content-Type':'application/zip','Content-Disposition':'attachment; filename="runtime-'+revision+'.zip"'}})
+ }

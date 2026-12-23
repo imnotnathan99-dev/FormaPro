@@ -1,0 +1,7 @@
+out/
+signing/
+*.p12
+*.jks
+password
+*.apk
+!release/Forma-141.apk

@@ -1,0 +1,14 @@
+signing/
+*.p12
+*.keystore
+*.jks
+*.pem
+*.key
+password
+.env*
+.dev.vars*
+.wrangler/
+*.idsig
+*.apk
+!android/release/Forma-141.apk
+node_modules/

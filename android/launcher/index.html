@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d11"><link rel="icon" href="F-512.png">
+<title>Forma Pro • Private Edition</title>
+<link rel="stylesheet" href="imo.css"></head><body id="forma-login">
+<header><img src="F-512.png" width="38" height="38" alt=""><div>Forma Pro<small>Private edition</small></div><a href="https://appassets.androidplatform.net/updates">Updates ↗</a></header>
+<main><section>
+<div class="intro"><h1>Forma Studio</h1><span>3D model editor</span></div>
+<form><label for="access">Access key</label>
+<div class="field"><input id="access" type="password" autocomplete="off" autocapitalize="characters" required placeholder="F30-…" spellcheck="false" aria-describedby="note"><button id="reveal" type="button">Show</button></div>
+<label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px"><input style="width:auto;accent-color:#e61838" type="checkbox" checked id="remember">Remember this device</label>
+<div class="actions" style="grid-template-columns:1fr"><button id="go" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10H19V21H5ZM8 10V7A4 4 0 0 1 16 7V10"/></svg>Open studio</button></div>
+<small role="status" id="note">Enter your key to install the editor (2.9 MB).</small></form>
+<div id="loading" hidden role="status">
+<div class="line"><span id="stage"></span><b id="percent"></b></div>
+<div id="track" role="progressbar" aria-label="Studio files" aria-valuemin="0" aria-valuemax="100"><div></div></div>
+<small id="detail"></small></div>
+</section><footer>Forma 1.41 &nbsp; / &nbsp; <button onclick="document.querySelector('dialog').showModal()">Help</button></footer></main>
+<dialog><h1>Open Forma</h1><p>Enter your F30 key to open the editor. On a shared device, turn off Remember this device.</p><p>After verification, Forma installs the editor in private app storage. Keep the app open until setup finishes. Keep the original project for animation and effects.</p><button onclick="this.closest('dialog').close()">Close</button></dialog>
+
+<script>
+(()=>{
+const q=s=>document.querySelector(s),input=q('#access'),show=q('#reveal'),btn=q('#go'),note=q('#note')
+show.onclick=()=>{input.type=input.type==='text'?'password':'text';show.textContent=input.type==='text'?'Hide':'Show'}
+const bytes=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0))
+const store='forma.private.session.v135',base='https://forma-private.forma-studio-68e629.workers.dev'
+const form=q('form'),load=q('#loading'),track=q('#track')
+function stage(text,detail,percent){
+ form.hidden=true;load.hidden=false
+ q('#stage').textContent=text;q('#detail').textContent=detail
+ q('#percent').textContent=percent==null?'':percent+'%'
+ if(percent==null)track.removeAttribute('aria-valuenow')
+ else track.setAttribute('aria-valuenow',percent)
+ track.firstElementChild.style.width=(percent==null?35:percent)+'%'
+}
+async function openStudio(saved){
+ if(btn.disabled)return
+ const code=input.value.replace(/\s/g,'').toUpperCase(),ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000)
+ try{
+ if(!saved&&!/^F30-[A-F0-9]{32}$/.test(code))throw Error('Enter your full F30 key.')
+ btn.disabled=true;input.readOnly=true;input.blur();stage(saved?'Restoring session…':'Checking key…','Connecting to Forma')
+ const r=await fetch(base+'/unlock?build=141',{method:'POST',headers:saved?{'X-Forma-Session':saved}:{'X-Forma-Key':code},signal:ctrl.signal,cache:'no-store'})
+ if(r.status===426)throw Error('Update required. Tap Updates to install the latest version.');if(r.status===403)throw Error('Key inactive or expired. Contact the owner.');if(r.status===401){try{localStorage.removeItem(store)}catch{}throw Error(saved?'Session expired. Enter your key again.':'Check your access key.')}
+ if(!r.ok)throw Error(r.status===429?'Daily limit reached. Resets at midnight Bali time.':'Server unavailable. Try again.')
+ const {payload,route,project,remaining,reset,slot,session,limit}=await r.json()
+ if(!project||!session)throw Error('Private gateway update required.')
+ clearTimeout(timer)
+ input.value=''
+ const deadline=Date.now()+180000
+ stage('Preparing files…','Looking for an existing installation')
+ let state=prompt('forma:install',session)
+ while(state!=='ready'){
+  if(!state||state==='error')throw Error('Installation failed. Check your connection and enter your key to retry.')
+  if(Date.now()>deadline)throw Error('Download timed out. Check your connection and retry.')
+  if(state==='checking')stage('Verifying files…','Checking the studio package')
+  else if(/^\d{1,3}$/.test(state))stage('Downloading…',(+state*2.911233/100).toFixed(2)+' / 2.91 MB',Number(state))
+  else throw Error('Installation stopped. Try again.')
+  await new Promise(resolve=>setTimeout(resolve,200))
+  state=prompt('forma:status','')
+ }
+ stage('Opening Forma…','Starting the editor',100)
+ await new Promise((resolve,reject)=>{
+  const script=document.createElement('script')
+  const timeout=setTimeout(()=>reject(Error('The editor took too long to load. Try again.')),15000)
+  script.src='bundle.js';script.onload=()=>{clearTimeout(timeout);resolve()};script.onerror=()=>{clearTimeout(timeout);reject(Error('Could not open the editor. Restart Forma.'))}
+  document.head.append(script)
+ })
+ const key=await crypto.subtle.importKey('raw',bytes(payload),'AES-GCM',false,['decrypt']),data=bytes(window.encrypted)
+ const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12)))
+ try{if(q('#remember').checked)localStorage.setItem(store,session);else localStorage.removeItem(store)}catch{}
+ window.fpass={project,remaining,limit,reset,slot,session,base,store}
+ form.reset()
+ await new Promise(done=>setTimeout(done,200))
+ prompt('forma:opening','')
+ delete window.encrypted;document.open();document.write(html.replaceAll('ROUTETOKEN',route));document.write('<link rel="stylesheet" id="imo-editor-style" href="editor.css"><link rel="stylesheet" href="safe.css"><script src="imo-hash.js"><\/script><script src="imo-model.js"><\/script><script src="cloud-model.js"><\/script><script src="imo-link.js"><\/script>');document.close()
+ }catch(e){load.hidden=true;form.hidden=false;note.className='error';note.textContent=e.name==='AbortError'?'Connection timed out. Try again.':e.name==='OperationError'?'Unable to open this editor package. Check Updates.':e.message;btn.disabled=false;input.readOnly=false}finally{clearTimeout(timer)}
+}
+form.onsubmit=e=>{e.preventDefault();openStudio(null)}
+try{const token=localStorage.getItem(store);if(token&&!location.search.includes('retry=1'))openStudio(token)}catch{}
+
+})()</script></body></html>
