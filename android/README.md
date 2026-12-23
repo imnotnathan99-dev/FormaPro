@@ -1,4 +1,4 @@
-# Unreal Models Android 1.48
+# Unreal Models Android 1.49
 
 Private project. Only distribute out/Forma.apk and update.json. Never distribute the signing backup, runtime, or private project. The encrypted editor is the supplied Forma 1.35 bundle. Its unencrypted source is not part of this project.
 
@@ -68,3 +68,7 @@ The main menu uses Templates and omits the version, Help and MCP shortcuts. MCP 
 ## 1.48
 
 The Files menu replaces templates with Recent projects, Starred and Browse device. Search and sorting work on saved project cards. Starred project names are local to the device and key slot.
+
+## 1.49
+
+Removed Viewport mode. The fixed joystick resets on release, cancellation, loss of focus or canvas resize.

@@ -149,7 +149,6 @@ public class Studio extends Activity{
     try{
      boolean launcher=(BASE+"index.html").equals(url.split("[?#]",2)[0]);
      if(launcher&&message.equals("forma:ribbon")){result.confirm("ok");return true;}
-     if(launcher&&message.equals("forma:collapse")){view.post(()->view.evaluateJavascript("window.formaToggleStudio?.()",null));result.confirm("ok");return true;}
      if(launcher&&message.equals("forma:updates")){updates.check(true);result.confirm("ok");return true;}
      if(launcher&&message.equals("forma:account")){result.confirm(roblox.account());return true;}
      if(launcher&&message.equals("forma:login")){result.confirm("ok");view.post(roblox::login);return true;}
@@ -209,8 +208,7 @@ public class Studio extends Activity{
   }
  }
  @Override public void onBackPressed(){
-  new AlertDialog.Builder(this).setTitle("Unreal Models").setItems(new String[]{"Resume","Check for updates","Home (leave current project)","Exit","Toggle full viewport"},(d,w)->{
-   if(w==4)view.evaluateJavascript("window.formaToggleStudio?.()",null);
+  new AlertDialog.Builder(this).setTitle("Unreal Models").setItems(new String[]{"Resume","Check for updates","Home (leave current project)","Exit"},(d,w)->{
    if(w==1)updates.check(true);
    if(w==2||w==3)new AlertDialog.Builder(this).setMessage("Unsaved changes may be lost. Continue?").setNegativeButton("Cancel",null).setPositiveButton("Continue",(a,i)->{if(w==2){clearCurtain();view.loadUrl(BASE+"index.html?retry=1");}else finish();}).show();
   }).show();

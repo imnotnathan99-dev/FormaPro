@@ -10,7 +10,7 @@ sample=b'''<!doctype html><html><head><meta name="viewport" content="width=devic
 const S={name:"Workshop",parts:[{id:1,name:"Floor",shape:"Block"},{id:2,name:"Cube",shape:"Block",color:"#d71938",pos:[0,2,0],size:[4,4,4]}],sel:[2]}
 const MENUS={edit:['Undo','Redo','Select','Move','Rotate','Scale','Add Part','Rotate 90','Select all','Export project (.json)','Import project (.json)','Import model (.obj)'].map(t=>[t,'',()=>S.name=t])}
 const r=new THREE.WebGLRenderer({antialias:true}),s=new THREE.Scene(),c=new THREE.PerspectiveCamera(45,1,0.1,200)
-s.background=new THREE.Color(0x8ba4c4);const vp=document.createElement('div');vp.id='vp';vp.style.position='relative';vp.innerHTML='<div id="joy" style="position:absolute"></div><div id="jz" style="position:absolute"></div><div id="cam"><button>Slower</button><button>Look</button></div>'
+window.JV={x:0,y:0,s:0};s.background=new THREE.Color(0x8ba4c4);const vp=document.createElement('div');vp.id='vp';vp.style.position='relative';vp.innerHTML='<div id="joy" style="position:absolute"><div id="knob"></div></div><div id="jz" style="position:absolute"></div><div id="cam"><button>Slower</button><button>Look</button></div>'
 function enter(d){document.getElementById('home').hidden=true;document.getElementById('app').hidden=false;if(d.open)Object.assign(S,d.open)}
 const ACT={con:()=>window.connected=true}
 document.getElementById('app').append(vp);r.domElement.id='cv';vp.prepend(r.domElement);r.domElement.style.maxWidth='100%';c.position.set(10,8,10);c.lookAt(0,1,0)
@@ -26,9 +26,9 @@ runtime=zipfile.ZipFile('../android/release/runtime-140.zip')
 bundle='window.encrypted="'+b64(iv+AESGCM(key).encrypt(iv,sample,None))+'"'
 def intercept(route):
  u=urlparse(route.request.url);f=u.path[1:]
- if f=='workspace-148':return route.fulfill(body=__import__('subprocess').check_output(['python3','../android/workspace.py']),content_type='application/json',headers={'Access-Control-Allow-Origin':'https://appassets.androidplatform.net','Access-Control-Allow-Headers':'X-Forma-Session'})
+ if f=='workspace-149':return route.fulfill(body=__import__('subprocess').check_output(['python3','../android/workspace.py']),content_type='application/json',headers={'Access-Control-Allow-Origin':'https://appassets.androidplatform.net','Access-Control-Allow-Headers':'X-Forma-Session'})
  if f=='unlock':
-  assert u.query=='build=148'
+  assert u.query=='build=149'
   return route.fulfill(json=dict(payload=b64(key),project='test',session='sample',route='mock'),headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'})
  if f=='mock':
   assert route.request.post_data_json['method']=='tools/list'
@@ -99,6 +99,15 @@ with sync_playwright() as pw:
  assert p.locator('#imo-link-root dialog[open]').count()==1
  p.evaluate('window.formaDismiss()')
  c=p.context.new_cdp_session(p)
+ x=joy['x']+joy['width']/2;y=joy['y']+joy['height']/2
+ for end in ['touchEnd','touchCancel']:
+  c.send('Input.dispatchTouchEvent',dict(type='touchStart',touchPoints=[{'x':x+1,'y':y}]))
+  assert p.evaluate('JV.x===0 && JV.y===0')
+  c.send('Input.dispatchTouchEvent',dict(type='touchMove',touchPoints=[{'x':x+60,'y':y-60}]))
+  p.wait_for_timeout(100)
+  assert p.evaluate('JV.x>.65 && JV.y<-.65 && JV.s===1'),p.evaluate('JV')
+  c.send('Input.dispatchTouchEvent',dict(type=end,touchPoints=[]))
+  assert p.evaluate('JV.x===0 && JV.y===0 && JV.s===0')
  def drag(selector,x,y):
   q=p.locator(selector).first.bounding_box()
   sx=q['x']+q['width']*.35;sy=q['y']+q['height']*.5
@@ -112,9 +121,11 @@ with sync_playwright() as pw:
  assert p.locator(a).bounding_box()['x']==0
  drag('.sx',195,170)
  assert abs(p.locator(a).bounding_box()['width']-195)<5
- p.wait_for_timeout(600);p.tap('.expand');p.wait_for_timeout(300)
- assert p.locator('#cv').bounding_box()['width']>760
- p.tap('.restore');p.tap('nav:visible button:text-is("Window")');p.tap('aside button:text("Reset layout")')
+ assert not p.locator('.expand,.restore').count()
+ assert not p.get_by_text('Viewport',exact=True).count()
+ p.tap('nav:visible button:text-is("Window")')
+ assert not p.get_by_text('Viewport',exact=True).count()
+ p.tap('aside button:text("Reset layout")')
  p.wait_for_timeout(450)
  assert p.locator(a).bounding_box()['x']>500
  p.set_viewport_size({'width':375,'height':812});p.wait_for_timeout(750)

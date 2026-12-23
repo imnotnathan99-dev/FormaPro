@@ -62,10 +62,7 @@ export async function start(root,html,account,android=false){
  const dock=docks(area,view,panels)
  const search=add(body.Explorer,'input');search.placeholder='Search workspace';search.type='search'
  const tree=add(body.Explorer,'div'),props=body.Properties
- if(android){
-  const restore=button(app,'Studio',()=>window.formaToggleStudio(),'Reset')
-  restore.className='restore'
- }
+
  const log=msg=>{
   $('footer span').textContent=msg
   add(body.Output,'div',new Date().toLocaleTimeString()+'   '+msg)
@@ -75,7 +72,6 @@ export async function start(root,html,account,android=false){
  let w
  if(android){
   w=connectRenderer($('.render-slot'))
-  window.formaToggleStudio=()=>app.classList.toggle('focus')
  }else{
  await new Promise(resolve=>{frame.onload=resolve;frame.src=root+"frame.html"})
  w=frame.contentWindow
@@ -103,7 +99,7 @@ export async function start(root,html,account,android=false){
  }
  let inspected,previous='',selection='',commands=[],cmdKey='',tab='Home',fold=false
  const actions=()=>Object.entries(panels).map(([n])=>[n,()=>{dock.toggle(n);render()},n,!!dock.loc(n)])
- const full=android?['Viewport',()=>window.formaToggleStudio(),'Fullscreen']:['Fullscreen',()=>document.fullscreenElement?document.exitFullscreen():app.requestFullscreen().catch(()=>log('Fullscreen unavailable')),'Fullscreen']
+ const full=['Fullscreen',()=>document.fullscreenElement?document.exitFullscreen():app.requestFullscreen().catch(()=>log('Fullscreen unavailable')),'Fullscreen']
  const reset=['Reset layout',()=>{dock.reset();fold=false;render();log('Default layout restored')},'Reset']
  const studio=name=>()=>w.formaStudioTab?w.formaStudioTab(name):log('Editor is still loading…')
  const exportAction=['Export RBXM',studio('Export'),'Export']
@@ -115,10 +111,10 @@ export async function start(root,html,account,android=false){
    case 'File':return [...(android?[['Projects',w.projects,'Toolbox'],['Roblox',studio('Roblox'),'Model'],['Check for updates',()=>window.prompt('forma:updates',''),'Import']]:[]),...filter(/^(open|save|import|new project|export)/i),exportAction]
    case 'Edit':return filter(/^(undo|redo|cut|copy|paste|duplicate|delete|select|group|ungroup)/i)
    case 'Model':return [...filter(/^(select|move|scale|rotate|part|add|insert|group|ungroup|duplicate|align)/i),exportAction]
-   case 'Window':return [...actions(),reset,full]
+   case 'Window':return [...actions(),reset,...(android?[]:[full])]
    case 'View':return [...(android?w.camera():[]),...filter(/^(grid|snap|focus|camera|perspective|wireframe|frame)/i),...group('Window')]
    case 'Help':return [['How to dock panels',()=>{if(!dock.loc('Output'))dock.toggle('Output');log('Drag a title to an edge to dock, or release over the viewport to float. Drag borders to resize. Esc cancels. Window → Reset layout restores defaults.');render()}]]
-   default:return [...['Select','Move','Scale','Rotate','Undo','Redo','Snap','Grid','Multi','Part','Add Part','Shapes','Import'].map(n=>commands.find(([label])=>label.toLowerCase()===n.toLowerCase())).filter(Boolean),...actions().slice(0,3),exportAction,...(android?[['Roblox',studio('Roblox'),'Model']]:[]),full]
+   default:return [...['Select','Move','Scale','Rotate','Undo','Redo','Snap','Grid','Multi','Part','Add Part','Shapes','Import'].map(n=>commands.find(([label])=>label.toLowerCase()===n.toLowerCase())).filter(Boolean),...actions().slice(0,3),exportAction,...(android?[['Roblox',studio('Roblox'),'Model']]:[]),...(android?[]:[full])]
   }
  }
  function render(){
@@ -133,10 +129,7 @@ export async function start(root,html,account,android=false){
     menu.style.left=Math.max(0,Math.min(innerWidth-215,b.getBoundingClientRect().left))+'px';menu.hidden=false
    })
   }
-  if(android){
-   const expand=button(nav,'Viewport',()=>window.formaToggleStudio(),'Fullscreen')
-   expand.className='expand'
-  }
+
   tabs.querySelectorAll('button').forEach(b=>b.remove())
   for(const n of ['Home','Model',...(android?w.extraTabs():[]),'View'])button(tabs,n,()=>{tab=n;fold=false;if(android)w.chooseTab(n);render();ribbon.scrollLeft=0}).classList.toggle('on',n===tab)
   button(tabs,fold?'Show ribbon':'Hide ribbon',()=>{fold=!fold;render()})
@@ -192,7 +185,7 @@ export async function start(root,html,account,android=false){
    count++
   }
   if(!count)add(tree,'p',query?'No matching parts':'No parts in this scene')
-  if(!part){add(props,'p','Pick a part in Explorer or the viewport to inspect it.');return}
+  if(!part){add(props,'p','Pick a part in Explorer or the scene to inspect it.');return}
   function row(label,value){
    const line=add(props,'div','','prop');add(line,'span',label)
    const cell=add(line,'span',Array.isArray(value)?value.map(v=>Math.round(v*1000)/1000).join(',  '):String(value??'—'))

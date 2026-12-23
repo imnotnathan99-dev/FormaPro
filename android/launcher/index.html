@@ -49,7 +49,7 @@ async function openStudio(saved){
  try{
  if(!saved&&!/^F30-[A-F0-9]{32}$/.test(code))throw Error('Enter your full F30 key.')
  q('#back').hidden=true;btn.disabled=true;input.readOnly=true;input.blur();stage(saved?'Restoring session…':'Checking key…','Connecting to Unreal Models')
- const r=await fetch(base+'/unlock?build=148',{method:'POST',headers:saved?{'X-Forma-Session':saved}:{'X-Forma-Key':code},signal:ctrl.signal,cache:'no-store'})
+ const r=await fetch(base+'/unlock?build=149',{method:'POST',headers:saved?{'X-Forma-Session':saved}:{'X-Forma-Key':code},signal:ctrl.signal,cache:'no-store'})
  if(r.status===426)throw Error('Update required. Tap Updates to install the latest version.');if(r.status===403)throw Error('Key inactive or expired. Contact the owner.');if(r.status===401){try{localStorage.removeItem(store)}catch{}throw Error(saved?'Session expired. Enter your key again.':'Check your access key.')}
  if(!r.ok)throw Error(r.status===429?'Daily limit reached. Resets at midnight Bali time.':'Server unavailable. Try again.')
  const {payload,route,project,remaining,reset,slot,session,limit}=await r.json()
@@ -90,7 +90,7 @@ async function openStudio(saved){
   const timeout=new AbortController(),stop=setTimeout(()=>timeout.abort(),12000)
   let raw
   try{
-   const resp=await fetch('https://forma-download.forma-studio-68e629.workers.dev/workspace-148',{method:'POST',headers:{'X-Forma-Session':session},signal:timeout.signal,cache:'no-store'})
+   const resp=await fetch('https://forma-download.forma-studio-68e629.workers.dev/workspace-149',{method:'POST',headers:{'X-Forma-Session':session},signal:timeout.signal,cache:'no-store'})
    if(!resp.ok)throw Error('Panels unavailable')
    raw=await resp.arrayBuffer()
   }finally{clearTimeout(stop)}

@@ -16,7 +16,6 @@
 .android section{box-shadow:0 0 0 200vmax #121215}
 .android article{z-index:1}
 .android .title{background:#202227}
-.android .restore{background:#33343a}
 :host{--red:#ec183b;--line:#313133;--raised:#151516;--muted:#a7a7ab;--ink:#f3f3f4}
 :host([hidden]){display:none!important}
 .android.app{font:11px/1.2 IMO,system-ui,sans-serif;color:#eee;letter-spacing:.005em}
@@ -43,9 +42,8 @@
 .android .body input{min-height:24px;font-size:11px}
 .android .prop{font-size:10px}
 .android aside{top:24px;background:#181819}
-.android .expand,.android .restore{color:#ffdce2;background:#431521}
 .android .guide{background:#ff18382a;border-color:#ff4963}
 .android .sx,.android .sy{background:#2b2b2d}
 .android .floating .corner{border-right-color:#ff4963;border-bottom-color:#ff4963}
 .android .busy .sx,.android .busy .sy{background:#d71938}
-@media(max-width:580px){.android nav button{padding:3px 5px}.android .expand{font-size:0}.android .tabs b{display:none}}
+@media(max-width:580px){.android nav button{padding:3px 5px}.android .tabs b{display:none}}

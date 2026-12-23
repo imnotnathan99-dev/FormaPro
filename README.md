@@ -15,7 +15,7 @@
 
 ## Android workspace
 
-Version 1.48 opens a centered project menu. Choose New project, Import model or a location in Files and enter an F30 key. View contains camera controls. MCP → Connections shows the connector and MCP → Check MCP tools tests discovery, using one request. Use Viewport to expand the canvas and Studio to restore the panels. Drag titles to float or dock panels. Drag the gray handles to resize them. Use **Window → Reset layout** to start over. Portrait shows one side at a time. Explorer and Properties inspect scene data. Edit parts in the center.
+Version 1.49 opens a centered project menu. Choose New project, Import model or a location in Files and enter an F30 key. View contains camera controls. MCP → Connections shows the connector and MCP → Check MCP tools tests discovery, using one request. Drag the joystick to move. Push to the red rim for full speed. Drag titles to float or dock panels. Drag the gray handles to resize them. Use **Window → Reset layout** to start over. Portrait shows one side at a time. Explorer and Properties inspect scene data. Edit parts in the center.
 
 ## Desktop
 
@@ -41,11 +41,11 @@ Keep a copy of the original Forma project for rigs, animations and textures. Loc
 
 | Path | Contents |
 | --- | --- |
-| [android/](android/) | Build scripts and setup for Android 1.48 |
+| [android/](android/) | Build scripts and setup for Android 1.49 |
 | [android/src/](android/src/) | Native editor shell, browser authorization, installer and updater |
 | [android/launcher/](android/launcher/) | Sign-in, download progress and loading screen |
 | [android/runtime/](android/runtime/) | Editor package files, encrypted core, exporter and studio tools |
-| [android/release/](android/release/) | Signed 1.41 through 1.48 APKs, update metadata and runtime archives 137 and 140 |
+| [android/release/](android/release/) | Signed 1.41 through 1.49 APKs, update metadata and runtime archives 137 and 140 |
 | [gateway/](gateway/) | Cloudflare authentication and relay source, database schema and setup |
 | [delivery/](delivery/) | Public download page, update feed and download Worker |
 

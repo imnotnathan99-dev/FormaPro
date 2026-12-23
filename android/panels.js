@@ -56,10 +56,15 @@ function connectRenderer(slot){
  html,body{margin:0!important;overflow:hidden!important}
  #app:not([hidden]){padding:0!important;gap:0!important;position:fixed!important;inset:0!important;width:100%!important;height:100%!important}
  #vp[data-forma-stage]{border:0!important;border-radius:0!important;contain:layout paint}
- #vp #joy{width:var(--stick)!important;height:var(--stick)!important;transition:opacity .12s!important}
- #vp #joy:not(.act){left:10px!important;bottom:9px!important;top:auto!important}
- #vp #jz{left:0!important;bottom:0!important;width:min(43%,calc(var(--stick) + 44px))!important;height:min(64%,calc(var(--stick) + 36px))!important}
- #vp #knob{max-width:43%!important;max-height:43%!important}
+ #vp #joy{position:absolute!important;width:var(--stick)!important;height:var(--stick)!important;box-sizing:border-box!important;border-radius:50%!important;pointer-events:none!important;opacity:1!important;transition:border-color .1s!important;background:radial-gradient(circle,#15192799 43%,#070911bd 44%,#141724bc 100%)!important;border:1px solid #ffffff80!important;box-shadow:0 3px 10px #0004,inset 0 0 0 3px #0003!important}
+ #vp #joy:not(.act),#vp #joy.fixed-pad{left:10px!important;bottom:9px!important;top:auto!important}
+ #vp #joy .ar{display:none!important}
+ #vp #joy:before{content:"";position:absolute;inset:5%;border-radius:50%;background:repeating-conic-gradient(from -5deg,#fffc 0deg 10deg,transparent 10deg 90deg);mask:radial-gradient(closest-side,transparent 80%,black 82%);-webkit-mask:radial-gradient(closest-side,transparent 80%,black 82%)}
+ #vp #joy.act{border-color:#ff3556!important}
+ #vp #joy.sprint{box-shadow:0 0 0 2px #fb2249,0 0 13px #fa234c99!important}
+ #vp #jz{position:absolute!important;left:4px!important;bottom:3px!important;width:calc(var(--stick) + 12px)!important;height:calc(var(--stick) + 12px)!important;border-radius:50%;touch-action:none;z-index:3}
+ #vp #joy #knob{position:absolute!important;left:31%!important;top:31%!important;width:38%!important;height:38%!important;margin:0!important;border-radius:50%!important;box-sizing:border-box!important;background:radial-gradient(circle at 38% 26%,#fff,#ccd2dd)!important;border:2px solid #fff!important;box-shadow:0 2px 6px #0008!important;transition:none!important}
+ #vp #joy.act #knob{background:linear-gradient(#ff516b,#d40933)!important}
  #vp #fly{bottom:7px!important;right:7px!important;gap:4px!important}
  #vp #fly button{width:clamp(26px,calc(var(--stick)*.45),38px)!important;height:clamp(26px,calc(var(--stick)*.45),38px)!important;min-height:0!important}
  #vp #gz{width:min(13%,48px)!important;height:auto!important;aspect-ratio:1}
@@ -71,6 +76,44 @@ function connectRenderer(slot){
  document.head.append(sheet)
  stage.setAttribute('data-forma-stage','')
  canvas.setAttribute('data-forma-renderer','')
+ // Keep the engine's own controller as a fallback on builds without a shared axis object.
+ const pad=stage.querySelector('#joy'),zone=stage.querySelector('#jz'),thumb=pad?.querySelector('#knob')
+ if(pad&&zone&&thumb&&window.JV){
+  pad.classList.add('fixed-pad')
+  let pointer=null
+  const axes=window.JV
+  function move(e){
+   if(e.pointerId!==pointer)return
+   const r=pad.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2
+   const distance=Math.hypot(x,y),travel=Math.max(1,r.width*.31)
+   const power=Math.min(1,Math.max(0,(distance/travel-.12)/.88))
+   const scale=power/(distance||1)
+   axes.x=x*scale;axes.y=y*scale;axes.s=power>=.99?1:0
+   thumb.style.transform='translate('+axes.x*travel+'px,'+axes.y*travel+'px)'
+   pad.classList.toggle('sprint',!!axes.s)
+  }
+  function reset(){
+   if(pointer===null)return
+   const id=pointer;pointer=null
+   axes.x=axes.y=axes.s=0
+   pad.classList.remove('act','sprint');thumb.style.transform=''
+   if(zone.hasPointerCapture(id))zone.releasePointerCapture(id)
+  }
+  for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture']){
+   zone.addEventListener(type,e=>{
+    e.stopImmediatePropagation()
+    if(type==='pointerdown'){
+     if(pointer!==null||e.button!==0)return
+     e.preventDefault();zone.setPointerCapture(e.pointerId)
+     pointer=e.pointerId;pad.classList.add('act');move(e)
+    }else if(type==='pointermove')move(e)
+    else if(pointer===e.pointerId)reset()
+   },true)
+  }
+  window.addEventListener('blur',reset)
+  document.addEventListener('visibilitychange',reset)
+  new ResizeObserver(reset).observe(stage)
+ }
  let last=''
  function resize(){
   const r=slot.getBoundingClientRect()
@@ -78,7 +121,7 @@ function connectRenderer(slot){
   if(!next[2]||!next[3]||last===next.join(','))return
   last=next.join(',')
   next.forEach((n,i)=>stage.style.setProperty(['--fx','--fy','--fw','--fh'][i],n+'px'))
-  stage.style.setProperty('--stick',Math.floor(Math.min(86,next[2]*.26,next[3]*.38))+'px')
+  stage.style.setProperty('--stick',Math.floor(Math.max(0,Math.min(98,next[2]*.36,next[3]*.46,next[3]-16)))+'px')
   window.dispatchEvent(new Event('resize'))
   if(!document.querySelector('#joy.act'))window.JH?.()
  }

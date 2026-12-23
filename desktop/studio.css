@@ -59,12 +59,6 @@ aside button{display:block}
 body:has(.android){margin:0;overflow:hidden;background:#121215}
 .android,.android *{box-sizing:border-box}
 .android{height:100vh;height:100dvh;color:var(--ink);-webkit-tap-highlight-color:transparent;font-size:12px}
-.android .restore{display:none}
-.android .expand,.android .restore{align-items:center;gap:4px;margin-left:auto;background:#33343a}
-.android .expand{display:flex}
-.android.focus>:not(.area):not(.restore),.android.focus .area>:not(section),.android.focus .title{display:none}
-.android.focus .restore{display:flex;position:absolute;right:5px;top:4px;z-index:9;min-height:30px;opacity:.84}
-.android.focus section{inset:0!important;width:100%!important;height:100%!important}
 .android nav{padding:0 4px;overflow-x:auto;scrollbar-width:none;min-height:30px}
 .android nav span{display:none}
 .android nav button,.android .tabs button{padding:4px 8px;min-height:27px}
@@ -97,7 +91,6 @@ body:has(.android){margin:0;overflow:hidden;background:#121215}
 @media(max-width:580px){
  .android nav button,.android .tabs button{padding:4px 5px}
  .android nav img{display:none}
- .android .expand{font-size:0;gap:0}
  .android .tabs b{font-size:10px}
 }
 .android button{touch-action:manipulation}
