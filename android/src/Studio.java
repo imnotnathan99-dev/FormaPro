@@ -182,7 +182,7 @@ public class Studio extends Activity{
     try{
      boolean launcher=(BASE+"index.html").equals(url.split("[?#]",2)[0]);
      if(launcher&&message.equals("forma:classic")){toast("Desktop panels unavailable. Opening the original editor.");result.confirm("ok");return true;}
-     if(launcher&&message.equals("forma:ribbon")){showRibbon();result.confirm("ok");return true;}
+     if(launcher&&message.equals("forma:ribbon")){result.confirm("ok");return true;}
      if(launcher&&message.equals("forma:collapse")){hideRibbon();toast("Press Back to restore the ribbon");result.confirm("ok");return true;}
      if(launcher&&message.equals("forma:updates")){updates.check(true);result.confirm("ok");return true;}
      if(launcher&&message.equals("forma:account")){result.confirm(roblox.account());return true;}
@@ -243,7 +243,7 @@ public class Studio extends Activity{
   }
  }
  @Override public void onBackPressed(){
-  new AlertDialog.Builder(this).setTitle("Forma").setItems(new String[]{"Resume","Check for updates","Home (leave current project)","Exit","Toggle studio controls"},(d,w)->{
+  new AlertDialog.Builder(this).setTitle("Forma").setItems(new String[]{"Resume","Check for updates","Home (leave current project)","Exit","Show / hide docks"},(d,w)->{
    if(w==4){
     if(ribbon!=null)hideRibbon();
     else view.evaluateJavascript("window.formaToggleStudio?(window.formaToggleStudio(),null):typeof window.formaStudioTab==='function'",x->{if("true".equals(x))showRibbon();else if("false".equals(x))toast("Open the editor first");});

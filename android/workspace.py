@@ -3,8 +3,8 @@ from pathlib import Path
 import hashlib, json, sys
 src = Path(__file__).resolve().parent
 ui = src.parent / 'desktop'
-js = '\n'.join((ui / f).read_text().replace('export function docks','function docks').replace('export async function start','async function start') for f in ('dock.js','studio.js'))
-css = (ui / 'studio.css').read_text().replace('RUNTIME/', '')
+js = (ui / 'dock.js').read_text().replace('export function docks','function docks') + '\n' + (src / 'panels.js').read_text()
+css = (src / 'panels.css').read_text()
 bundle = json.dumps({'js':js,'css':css}, ensure_ascii=True).encode()
 if len(sys.argv) == 1:
     sys.stdout.buffer.write(bundle)

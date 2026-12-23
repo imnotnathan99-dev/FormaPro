@@ -1,4 +1,4 @@
-# Forma Android 1.42
+# Forma Android 1.43
 
 Private project. Only distribute out/Forma.apk and update.json. Never distribute the signing backup, runtime, or private project. The encrypted editor is the supplied Forma 1.35 bundle. Its unencrypted source is not part of this project.
 
@@ -43,3 +43,8 @@ GLB output was checked with the Khronos validator for the sample and its selecti
 Build from the repository with the sibling desktop directory present. workspace.py produces the private, session-gated panel response. The APK verifies the SHA-256 of that exact response. If it cannot be loaded the app opens the original editor. Keep the original runtime 140 unchanged. Each later UI revision needs a separate versioned panel route.
 
 To test the APK shell, build Android first, then run python3 test_android.py from desktop with the same dependencies as test_desktop.py. It uses a synthetic scene and simulated gateway responses.
+
+
+## Studio 1.43
+
+The launcher writes the editor once to the main WebView. The session-gated extension attaches a Shadow DOM layer for optional docks. Keep the original menus and renderer in place. The launcher no longer starts the desktop shell inside Android. The test scene includes its own toolbar and checks for duplicate controls and frames.

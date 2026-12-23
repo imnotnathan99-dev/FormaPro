@@ -16,7 +16,7 @@
 <div class="line"><span id="stage"></span><b id="percent"></b></div>
 <div id="track" role="progressbar" aria-label="Studio files" aria-valuemin="0" aria-valuemax="100"><div></div></div>
 <small id="detail"></small></div>
-</section><footer>Forma 1.42 &nbsp; / &nbsp; <button onclick="document.querySelector('dialog').showModal()">Help</button></footer></main>
+</section><footer>Forma 1.43 &nbsp; / &nbsp; <button onclick="document.querySelector('dialog').showModal()">Help</button></footer></main>
 <dialog><h1>Open Forma</h1><p>Enter your F30 key to open the editor. On a shared device, turn off Remember this device.</p><p>After verification, Forma installs the editor in private app storage. Keep the app open until setup finishes. Keep the original project for animation and effects.</p><button onclick="this.closest('dialog').close()">Close</button></dialog>
 
 <script>
@@ -40,7 +40,7 @@ async function openStudio(saved){
  try{
  if(!saved&&!/^F30-[A-F0-9]{32}$/.test(code))throw Error('Enter your full F30 key.')
  btn.disabled=true;input.readOnly=true;input.blur();stage(saved?'Restoring session…':'Checking key…','Connecting to Forma')
- const r=await fetch(base+'/unlock?build=142',{method:'POST',headers:saved?{'X-Forma-Session':saved}:{'X-Forma-Key':code},signal:ctrl.signal,cache:'no-store'})
+ const r=await fetch(base+'/unlock?build=143',{method:'POST',headers:saved?{'X-Forma-Session':saved}:{'X-Forma-Key':code},signal:ctrl.signal,cache:'no-store'})
  if(r.status===426)throw Error('Update required. Tap Updates to install the latest version.');if(r.status===403)throw Error('Key inactive or expired. Contact the owner.');if(r.status===401){try{localStorage.removeItem(store)}catch{}throw Error(saved?'Session expired. Enter your key again.':'Check your access key.')}
  if(!r.ok)throw Error(r.status===429?'Daily limit reached. Resets at midnight Bali time.':'Server unavailable. Try again.')
  const {payload,route,project,remaining,reset,slot,session,limit}=await r.json()
@@ -73,32 +73,28 @@ async function openStudio(saved){
  form.reset()
  await new Promise(done=>setTimeout(done,200))
  delete window.encrypted
+ let panels=''
  try{
   stage('Loading studio panels…','Verifying the desktop layout',100)
   const timeout=new AbortController(),stop=setTimeout(()=>timeout.abort(),12000)
   let raw
   try{
-   const resp=await fetch('https://forma-download.forma-studio-68e629.workers.dev/workspace-142',{method:'POST',headers:{'X-Forma-Session':session},signal:timeout.signal,cache:'no-store'})
+   const resp=await fetch('https://forma-download.forma-studio-68e629.workers.dev/workspace-143',{method:'POST',headers:{'X-Forma-Session':session},signal:timeout.signal,cache:'no-store'})
    if(!resp.ok)throw Error('Panels unavailable')
    raw=await resp.arrayBuffer()
   }finally{clearTimeout(stop)}
   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),b=>b.toString(16).padStart(2,'0')).join('')
   if(hash!=='PANEL_HASH')throw Error('Invalid workspace')
   const ui=JSON.parse(new TextDecoder().decode(raw))
-  const script=document.createElement('script');script.textContent=ui.js;document.head.append(script)
-  if(typeof window.start!=='function')throw Error('Workspace unavailable')
-  prompt('forma:opening','')
-  document.querySelector('link[href="imo.css"]').remove()
-  const css=document.createElement('style');css.textContent=ui.css;document.head.append(css)
-  document.body.replaceChildren();document.body.removeAttribute('id')
-  await window.start('',html.replaceAll('ROUTETOKEN',route),window.fpass,true)
-  return
+  // Load only the dock extension into the original editor's document.
+  // Preserve its menus, file handlers, scene and native export bridge.
+  const source=';(()=>{'+ui.js+'\ninstallDocks('+JSON.stringify(ui.css)+')})()'
+  panels='<script>'+source.replace(/<\/script/gi,'<\\/script')+'<\/script>'
  }catch{
-  // Preserve the original editor when the optional panel service is offline.
-  prompt('forma:opening','')
   prompt('forma:classic','')
  }
- document.open();document.write(html.replaceAll('ROUTETOKEN',route));document.write('<link rel="stylesheet" id="imo-editor-style" href="editor.css"><link rel="stylesheet" href="safe.css"><script src="imo-hash.js"><\/script><script src="imo-model.js"><\/script><script src="cloud-model.js"><\/script><script src="imo-link.js"><\/script>');document.close()
+ prompt('forma:opening','')
+ document.open();document.write(html.replaceAll('ROUTETOKEN',route));document.write('<link rel="stylesheet" id="imo-editor-style" href="editor.css"><link rel="stylesheet" href="safe.css"><script src="imo-hash.js"><\/script><script src="imo-model.js"><\/script><script src="cloud-model.js"><\/script><script src="imo-link.js"><\/script>'+panels);document.close()
  }catch(e){load.hidden=true;form.hidden=false;note.className='error';note.textContent=e.name==='AbortError'?'Connection timed out. Try again.':e.name==='OperationError'?'Unable to open this editor package. Check Updates.':e.message;btn.disabled=false;input.readOnly=false}finally{clearTimeout(timer)}
 }
 form.onsubmit=e=>{e.preventDefault();openStudio(null)}

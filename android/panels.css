@@ -1,0 +1,30 @@
+:host{all:initial;position:fixed;inset:0;pointer-events:none;z-index:90;color:#f7f7f8;font:12px IMO,system-ui;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden],.space{display:none!important}
+.android,.area,article,.sx,.sy,.corner,.guide,.chip,.more,aside{position:absolute}
+.area{inset:0 0 34px;overflow:hidden}
+article,button,input,aside,.sx,.sy,.corner{pointer-events:auto}
+button,input{font:inherit;color:inherit;border:0;border-radius:4px;background:#2c2d33;min-height:30px;padding:5px 8px;text-align:left;overflow-wrap:anywhere;touch-action:manipulation}
+button:active,.inspected{background:#722035}
+.selected{color:#ff7586}
+.chip,.more{bottom:2px;border:1px solid #53545d;background:#18191fea;box-shadow:0 2px 6px #0004}
+.chip{right:39px}.more{right:4px;width:32px;text-align:center}
+aside{bottom:35px;right:4px;background:#191a1f;border:1px solid #555764;padding:4px;border-radius:6px;max-height:calc(100% - 36px);overflow:auto;z-index:100001;width:156px}
+aside button,.body button{display:block;width:100%;background:transparent}
+article{display:flex;flex-direction:column;overflow:hidden;background:#191a1ff7;border:1px solid #353741}
+header{display:flex;align-items:center;justify-content:space-between;background:#272930;padding-left:8px;border-top:2px solid #d71938;touch-action:none;user-select:none;cursor:grab}
+header button{font:18px system-ui;width:32px;padding:0;text-align:center}
+.body{flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+input{margin:4px;width:calc(100% - 8px)}
+p,h4,.prop{padding:6px;margin:0;overflow-wrap:anywhere}
+h4{background:#2c2d33;font-weight:normal}
+.prop{border-bottom:1px solid #353741}
+.prop span{display:block;padding:1px 3px}
+.prop span:first-child,p{color:#b9bbc4}
+.sx,.sy,.corner{touch-action:none;background:#42444e;z-index:2}
+.sx{cursor:ew-resize;z-index:3}.sy{cursor:ns-resize}
+.sx:before,.sy:before{content:"";position:absolute;inset:-5px}
+.floating{box-shadow:0 5px 20px #0009;border-radius:6px}
+.corner{display:none}
+.floating .corner{display:block;bottom:0;right:0;border:10px solid transparent;background:none;border-right-color:#ff5364;border-bottom-color:#ff5364}
+.guide{border:2px solid #ff5364;background:#d719383d;pointer-events:none;z-index:100000}

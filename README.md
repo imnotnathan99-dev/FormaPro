@@ -15,7 +15,7 @@
 
 ## Android workspace
 
-Turn the phone sideways to see both sides of the workspace. Drag titles to float or dock panels. Drag the gray handles to resize them. Use **Window → Reset layout** to start over. **Viewport** hides the studio controls and **Studio** restores them. Portrait shows one side at a time. Explorer and Properties inspect scene data. Edit parts in the center.
+Version 1.43 opens a single editor. Tap Docks at the lower right of the viewport to show or hide the panels. Drag titles to float or dock panels. Drag the gray handles to resize them. Use **⋯ → Reset layout** to start over. Portrait shows one side at a time. Explorer and Properties inspect scene data. Edit parts in the center.
 
 ## Desktop
 
@@ -41,11 +41,11 @@ Keep a copy of the original Forma project for rigs, animations and textures. Loc
 
 | Path | Contents |
 | --- | --- |
-| [android/](android/) | Build scripts and setup for Android 1.42 |
+| [android/](android/) | Build scripts and setup for Android 1.43 |
 | [android/src/](android/src/) | Native editor shell, browser authorization, installer and updater |
 | [android/launcher/](android/launcher/) | Sign-in, download progress and loading screen |
 | [android/runtime/](android/runtime/) | Editor package files, encrypted core, exporter and studio tools |
-| [android/release/](android/release/) | Signed 1.41 and 1.42 APKs, update metadata and runtime archives 137 and 140 |
+| [android/release/](android/release/) | Signed 1.41, 1.42 and 1.43 APKs, update metadata and runtime archives 137 and 140 |
 | [gateway/](gateway/) | Cloudflare authentication and relay source, database schema and setup |
 | [delivery/](delivery/) | Public download page, update feed and download Worker |
 
