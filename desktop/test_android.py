@@ -4,7 +4,9 @@ from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 key=AESGCM.generate_key(bit_length=128); iv=os.urandom(12)
 b64=lambda data:base64.b64encode(data).decode()
-sample=b'''<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><script src="three.min.js"></script></head><body style="margin:0;background:#191a1f;color:white;font:13px system-ui"><div id="home"><button id="hnew" onclick="enter({})">New project</button><canvas width="380" height="168"></canvas></div><div id="app" hidden><nav style="height:27px">File &nbsp; Edit &nbsp; View &nbsp; Add &nbsp; Window &nbsp; Help</nav><div style="height:27px"><button>Home</button><button>Model</button><button>Mesh</button><button>Scenes</button><button>VFX</button></div><div class="ribbon" style="height:45px"><button onclick="S.name='Moved'">Move</button> Select Scale Rotate Snap Grid</div><script>
+sample=b'''<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><script src="three.min.js"></script></head><body style="margin:0;background:#191a1f;color:white;font:13px system-ui"><div id="home"><div class="hw"><header class="hh"><b class="hb">Unreal Models</b></header><div class="hs"><h2>Files</h2><div class="hq2"><button id="himp" onclick="window.picked=true">Import</button><button id="hnew" class="pri" onclick="enter({})">New project</button></div></div>
+<div class="fg"><div class="fc"><canvas width="160" height="80"></canvas><div class="nm">Workshop</div><button data-open="Workshop" onclick="enter({})">Open</button></div><div class="fc"><div class="nm">Airship</div><button data-open="Airship" onclick="enter({})">Open</button></div></div></div></div>
+<div id="app" hidden><nav style="height:27px">File &nbsp; Edit &nbsp; View &nbsp; Add &nbsp; Window &nbsp; Help</nav><div style="height:27px"><button>Home</button><button>Model</button><button>Mesh</button><button>Scenes</button><button>VFX</button></div><div class="ribbon" style="height:45px"><button onclick="S.name='Moved'">Move</button> Select Scale Rotate Snap Grid</div><script>
 const S={name:"Workshop",parts:[{id:1,name:"Floor",shape:"Block"},{id:2,name:"Cube",shape:"Block",color:"#d71938",pos:[0,2,0],size:[4,4,4]}],sel:[2]}
 const MENUS={edit:['Undo','Redo','Select','Move','Rotate','Scale','Add Part','Rotate 90','Select all','Export project (.json)','Import project (.json)','Import model (.obj)'].map(t=>[t,'',()=>S.name=t])}
 const r=new THREE.WebGLRenderer({antialias:true}),s=new THREE.Scene(),c=new THREE.PerspectiveCamera(45,1,0.1,200)
@@ -24,9 +26,9 @@ runtime=zipfile.ZipFile('../android/release/runtime-140.zip')
 bundle='window.encrypted="'+b64(iv+AESGCM(key).encrypt(iv,sample,None))+'"'
 def intercept(route):
  u=urlparse(route.request.url);f=u.path[1:]
- if f=='workspace-147':return route.fulfill(body=__import__('subprocess').check_output(['python3','../android/workspace.py']),content_type='application/json',headers={'Access-Control-Allow-Origin':'https://appassets.androidplatform.net','Access-Control-Allow-Headers':'X-Forma-Session'})
+ if f=='workspace-148':return route.fulfill(body=__import__('subprocess').check_output(['python3','../android/workspace.py']),content_type='application/json',headers={'Access-Control-Allow-Origin':'https://appassets.androidplatform.net','Access-Control-Allow-Headers':'X-Forma-Session'})
  if f=='unlock':
-  assert u.query=='build=147'
+  assert u.query=='build=148'
   return route.fulfill(json=dict(payload=b64(key),project='test',session='sample',route='mock'),headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'})
  if f=='mock':
   assert route.request.post_data_json['method']=='tools/list'
@@ -44,7 +46,9 @@ with sync_playwright() as pw:
  p.route('**/*',intercept)
  p.add_init_script("window.prompt=(cmd)=>{if(cmd==='forma:install')return 'ready';return 'ok'}")
  p.goto('https://appassets.androidplatform.net/index.html')
- assert p.locator('.caption').text_content()=='Templates'
+ assert p.locator('#templates,.caption').count()==0
+ assert p.locator('.files h2').text_content()=='Files'
+ assert p.locator('.files button').count()==3
  assert p.locator('footer,dialog,[data-action="connect"]').count()==0
  assert p.locator('header').inner_text()=='Updates'
  assert p.locator('#access').is_hidden()
@@ -117,11 +121,29 @@ with sync_playwright() as pw:
  assert p.locator('#cv').bounding_box()==p.locator('.render-slot').bounding_box()
  assert p.locator('nav:visible').count()==1 and not p.locator('iframe').count()
  assert not errors,errors
- for action,expected in [('parts',4),('cube',1),('sphere',1),('empty',0),('import',0)]:
+ for action in ['import','open','starred','device']:
   p.reload();p.tap('[data-action="'+action+'"]')
   p.fill('#access','F30-'+'0'*32);p.tap('#go')
-  p.locator('#forma-desktop .render-slot').wait_for()
-  assert p.evaluate('S.parts.length')==expected
-  if action=='import':assert p.locator('aside:visible button').count()>=1
+  if action=='import':
+   p.locator('#forma-desktop .render-slot').wait_for()
+   assert p.evaluate('S.parts.length')==0
+   assert p.locator('aside:visible button').count()>=1
+   continue
+  p.locator('.um-files').wait_for()
+  assert not p.locator('#forma-desktop').count()
+  if action=='open':
+   p.fill('.um-files input','shop')
+   assert p.locator('.fc:visible').count()==1
+   p.tap('.um-star:visible')
+   p.fill('.um-files input','')
+   p.select_option('.um-files select','name')
+   assert p.locator('.nm').first.text_content()=='Airship'
+  if action=='starred':
+   assert p.locator('.fc:visible .nm').all_text_contents()==['Workshop']
+   p.tap('.fc:visible [data-open]')
+   p.locator('#forma-desktop .render-slot').wait_for()
+  if action=='device':
+   p.tap('.um-device button')
+   assert p.evaluate('window.picked')
  assert not errors,errors
  print('PASS')

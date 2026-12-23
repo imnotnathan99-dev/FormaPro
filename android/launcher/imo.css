@@ -6,29 +6,34 @@ body{padding-bottom:36px;margin:0;background:#030304;color:#f6f6f6;font:14px UM,
 #earth{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#0007,transparent 60%),linear-gradient(#0000 30%,#02040a25 55%,#01020aa6),url(earth.webp) center top/cover no-repeat,#000}
 @media(max-aspect-ratio:1/1){#earth{background:linear-gradient(transparent 35%,#000a 75%,black),url(earth.webp) center 30%/auto 61% no-repeat,#000}}
 #mark{mix-blend-mode:screen}
-header,.caption{text-shadow:0 1px 4px black}
+header{text-shadow:0 1px 4px black}
 nav button:hover,nav button:focus-visible,.field:focus-within{border-color:#ec3049}
 #new:hover,#go:hover{filter:brightness(1.12)}
 
 button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;background:none;border:none;padding:0;touch-action:manipulation}
 button:focus-visible,a:focus-visible{outline:2px solid #ff415b}
-header{display:flex;justify-content:flex-end;align-items:center;width:100%;padding:0 3vw;font-size:12px;min-height:36px;color:#bcbcc1}
-main{text-align:center;margin:auto;width:min(92%,870px);padding:14px 0}
-#mark{width:clamp(64px,12vh,115px);display:block;margin:auto;border-radius:22%}
-h1{font-size:clamp(31px,min(6.6vw,8.2vh),72px);line-height:1.13;letter-spacing:0;font-weight:400;text-shadow:0 2px 2px #000,0 2px 15px #000;margin:5px 0 24px;transform:none}
+header{display:flex;justify-content:flex-end;width:100%;padding:6px 12px;min-height:38px}
+header a{display:flex;align-items:center;gap:6px;font-size:11px;color:#d5d7e1;padding:4px 9px;border-radius:20px}
+header a:hover{background:#ffffff18}
+main{width:min(88vw,470px);margin:auto;padding:12px 0 24px}
+.brand,nav,nav button,#go,.files button{display:flex;align-items:center}
+.brand,nav,nav button,#go{justify-content:center}
+.brand{gap:12px;margin:0 0 22px}
+#mark{width:58px;border-radius:25%}
+h1{margin:0;font:400 clamp(24px,6.3vw,38px)/1.15 UM,system-ui;letter-spacing:-.035em;text-shadow:0 3px 12px #000;white-space:nowrap}
 strong{font-weight:700}
-nav,#templates{display:flex;align-items:center;justify-content:center;gap:12px}
-nav button,#go{background:#101219ea;border:1px solid #343435;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 17px;height:43px;font-weight:400;white-space:nowrap}
-#new,#go{background:linear-gradient(#f32c46,#c30928);color:#fff;border-color:#ff5269;box-shadow:0 3px 18px #c0002540}
-nav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7}
-.caption{display:flex;align-items:center;gap:14px;margin:30px auto 13px;justify-content:center;color:#bbb;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.caption:before,.caption:after{content:"";height:1px;width:12%;background:#ffffff26}
-#templates button{flex:1;min-width:0;text-align:left;position:relative;overflow:hidden;border:1px solid #303031;background:radial-gradient(ellipse at 50% 34%,#25272de8,#0b0c10ec 76%);border-radius:10px;padding:0 0 12px;isolation:isolate}
-#templates button:before{content:'';position:absolute;inset:20% 0 30%;transform:perspective(90px) rotateX(60deg);background:linear-gradient(#ffffff13 1px,transparent 1px),linear-gradient(90deg,#ffffff13 1px,transparent 1px);background-size:15px 15px;mask-image:radial-gradient(ellipse,#000,transparent 74%);z-index:-1}
-#templates button:is(:hover,:active,:focus-visible){border-color:#ff415b;box-shadow:0 3px 24px #ff415b2b}
-#templates svg{display:block;width:100%;height:clamp(65px,15vh,120px)}
-#templates b,#templates small{display:block;padding:0 10px}
-#templates small{color:#a6a6ab;margin-top:3px;font-size:12px}
+nav{gap:10px}
+nav button,#go{min-width:0;flex:1;gap:8px;min-height:46px;white-space:nowrap;font-size:14px;border-radius:12px;background:#131822eb;border:1px solid #ffffff35;box-shadow:inset 0 1px #ffffff10,0 5px 14px #0004}
+#new,#go{color:white;border-color:#ff5167;background:linear-gradient(165deg,#ff324d,#cb0c2b);box-shadow:0 4px 22px #cf092c38,inset 0 1px #ffffff26}
+svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;fill:none;flex-shrink:0}
+header svg{width:14px;height:14px}
+.files{margin:16px auto 0;border:1px solid #ffffff29;border-radius:17px;background:linear-gradient(115deg,#151923dd,#090b11e8);box-shadow:inset 0 1px #ffffff0d,0 14px 35px #0005;backdrop-filter:blur(15px);padding:7px}
+.files h2{font:400 11px UM,system-ui;letter-spacing:.13em;color:#b3bdcb;margin:9px 12px 6px;text-transform:uppercase}
+.files button{width:100%;gap:13px;padding:0 11px;min-height:46px;text-align:left;font-size:14px;border-radius:9px}
+.files button+button{border-top:1px solid #ffffff10}
+.files button:is(:hover,:focus-visible,:active){background:#ffffff0f}
+.files button svg:first-child{color:#ff596e}
+.files button svg:last-child{width:15px;margin-left:auto;color:#99a2b1}
 #gate{margin:auto;width:min(92%,372px);padding:23px;background:#121214f7;border:1px solid #38383a;border-radius:14px}
 #back,#reveal{font-size:13px;color:#ff7187}
 h2{font-weight:500;margin:14px 0;font-size:23px}
@@ -42,26 +47,23 @@ input{font:15px UM,monospace;flex:1;width:0;height:43px;color:white;background:n
 #track div{height:100%;background:#ff415b;transition:width .16s}
 #track:not([aria-valuenow]) div{animation:run 1.3s infinite alternate}
 @keyframes run{to{transform:translateX(184%)}}
-@media(max-height:520px){
- body{padding-bottom:26px}
- header{min-height:26px;font-size:11px}
- main{padding:0;width:min(88%,740px)}
- #mark{width:clamp(40px,14vh,70px)}
- h1{margin:2px 0 12px}
- .caption{font-size:10px;margin:14px 0 8px}
- nav button{height:34px;font-size:12px}
- #templates button{font-size:12px;padding-bottom:7px}
- #templates small{font-size:10px;margin:1px 0 0}
- #templates svg{height:clamp(42px,16vh,84px)}
- #gate{padding:14px}
+@media(max-width:460px){
+ main{width:92vw}
+ .brand{gap:7px;flex-direction:column}
+ #mark{width:72px}h1{font-size:clamp(24px,7.6vw,34px)}
+ nav button{font-size:clamp(10px,3.25vw,13px);gap:5px}
 }
-@media(max-width:570px){
- main{width:90%}
- nav{gap:6px;flex-wrap:wrap}
- nav button{font-size:12px;padding:0 9px;height:38px;gap:4px}
- #new{width:100%}
- nav button:not(#new){flex:1}
- #templates{display:grid;align-items:stretch;grid-template-columns:1fr 1fr;gap:9px}
- #templates svg{height:min(11vh,90px)}
- h1{transform:none}
+@media(max-height:520px){
+ body{padding-bottom:24px}
+ header{padding:2px 8px;min-height:24px}
+ main{padding:0;width:min(88vw,414px)}
+ .brand{margin-bottom:12px;flex-direction:row;gap:8px}
+ #mark{width:clamp(32px,12vh,54px)}
+ h1{font-size:clamp(22px,8vh,33px)}
+ nav button{min-height:37px;font-size:12px}
+ .files{margin-top:10px;padding:4px;border-radius:13px}
+ .files h2{font-size:10px;margin:7px 12px 3px}
+ .files button{min-height:clamp(31px,10vh,42px);font-size:12px}
+ .files svg{width:16px}
+ #gate{padding:14px}
 }

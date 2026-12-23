@@ -1,6 +1,6 @@
 (()=>{
  const $=s=>document.querySelector(s)
- const titles={new:'New project',open:'Open project',import:'Import model',cube:'Cube',parts:'Roblox parts',sphere:'Sphere',empty:'Empty project'}
+ const titles={new:'New project',open:'Recent projects',import:'Import model',starred:'Starred projects',device:'Browse device'}
  function gate(action){
   $('#landing').hidden=!!action
   $('#gate').hidden=!action

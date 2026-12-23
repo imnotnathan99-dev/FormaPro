@@ -5,22 +5,19 @@
 <title>Unreal Models</title>
 <link rel="stylesheet" href="imo.css"></head><body id="forma-login">
 <div id="earth" aria-hidden="true"></div>
-<header><a href="https://appassets.androidplatform.net/updates">Updates</a></header>
+<header><a href="https://appassets.androidplatform.net/updates"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>Updates</a></header>
 <main id="landing">
-<img src="F-512.png" alt="" id="mark">
-<h1>Unreal <strong>Models</strong></h1>
+<div class="brand"><img src="F-512.png" alt="" id="mark"><h1>Unreal <strong>Models</strong></h1></div>
 <nav>
 <button data-action="new" id="new"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>New project</button>
-<button data-action="open"><svg viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h8v3M3 19l3-8h16l-3 8z"/></svg>Open project</button>
 <button data-action="import"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Import model</button>
 </nav>
-<div class="caption">Templates</div>
-<div id="templates">
-<button data-action="cube"><svg viewBox="0 0 150 78"><defs><linearGradient id="face" x2=".4" y2="1"><stop stop-color="#ddd"/><stop offset="1" stop-color="#777"/></linearGradient></defs><path d="M50 18l16-9 40 5-13 11z" fill="#e3e1df"/><path d="M50 18l43 7v43l-43-8z" fill="url(#face)"/><path d="M93 25l13-11v40L93 68z" fill="#55524f"/></svg><b>Cube</b><small>A block to shape</small></button>
-<button data-action="parts"><svg viewBox="0 0 150 78"><defs><radialGradient id="gold" cx=".28" cy=".24" r=".78"><stop stop-color="#ffed9f"/><stop offset=".55" stop-color="#d69122"/><stop offset="1" stop-color="#573009"/></radialGradient><linearGradient id="cyl"><stop stop-color="#581f15"/><stop offset=".33" stop-color="#d64729"/><stop offset="1" stop-color="#6a170b"/></linearGradient></defs><path d="M8 28l6-6 23 2v28l-6 6L8 56z" fill="#6e7074"/><path d="M8 28l23 2v28L8 56z" fill="#a8a9b0"/><path d="M8 28l6-6 23 2-6 6z" fill="#ccc"/><path d="M41 53l17-32 17 6-7 32z" fill="#1872b4"/><path d="M68 59l7-32 4 24z" fill="#154064"/><circle cx="96" cy="42" r="15" fill="url(#gold)"/><path d="M116 28v28q12 7 25 0V28z" fill="url(#cyl)"/><ellipse cx="128.5" cy="28" rx="12.5" ry="4" fill="#e65436"/></svg><b>Roblox parts</b><small>Four basic shapes</small></button>
-<button data-action="sphere"><svg viewBox="0 0 150 78"><defs><radialGradient id="clay" cx=".24" cy=".22" r=".85"><stop stop-color="#ffe2c3"/><stop offset=".42" stop-color="#cf8455"/><stop offset=".9" stop-color="#39221d"/><stop offset="1" stop-color="#ec9351"/></radialGradient></defs><circle cx="75" cy="39" r="29" fill="url(#clay)" stroke="#ffac63" stroke-width=".6"/></svg><b>Sphere</b><small>Clay sphere</small></button>
-<button data-action="empty"><svg viewBox="0 0 150 78" stroke-width="2"><path stroke="#428dff" d="M75 51V13"/><path stroke="#87bf40" d="M75 51l-37-6"/><path stroke="#f24a45" d="M75 51l16-21"/><circle cx="75" cy="13" r="3.4" fill="#428dff"/><circle cx="38" cy="45" r="3.4" fill="#87bf40"/><circle cx="91" cy="30" r="3.4" fill="#f24a45"/><circle cx="75" cy="51" r="3" fill="white"/></svg><b>Empty</b><small>Just the grid</small></button>
-</div>
+<section class="files" aria-label="Files">
+<h2>Files</h2>
+<button data-action="open"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Recent projects<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+<button data-action="starred"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.6 7 .9-5.2 5 1.4 7-6.2-3.4-6.2 3.4 1.4-7-5.2-5 7-.9z"/></svg>Starred<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+<button data-action="device"><svg viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h8v3M3 19l3-8h16l-3 8z"/></svg>Browse device<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+</section>
 </main>
 <section id="gate" hidden>
 <button id="back">‹ &nbsp; Main menu</button><h2 id="intent"></h2>
@@ -52,7 +49,7 @@ async function openStudio(saved){
  try{
  if(!saved&&!/^F30-[A-F0-9]{32}$/.test(code))throw Error('Enter your full F30 key.')
  q('#back').hidden=true;btn.disabled=true;input.readOnly=true;input.blur();stage(saved?'Restoring session…':'Checking key…','Connecting to Unreal Models')
- const r=await fetch(base+'/unlock?build=147',{method:'POST',headers:saved?{'X-Forma-Session':saved}:{'X-Forma-Key':code},signal:ctrl.signal,cache:'no-store'})
+ const r=await fetch(base+'/unlock?build=148',{method:'POST',headers:saved?{'X-Forma-Session':saved}:{'X-Forma-Key':code},signal:ctrl.signal,cache:'no-store'})
  if(r.status===426)throw Error('Update required. Tap Updates to install the latest version.');if(r.status===403)throw Error('Key inactive or expired. Contact the owner.');if(r.status===401){try{localStorage.removeItem(store)}catch{}throw Error(saved?'Session expired. Enter your key again.':'Check your access key.')}
  if(!r.ok)throw Error(r.status===429?'Daily limit reached. Resets at midnight Bali time.':'Server unavailable. Try again.')
  const {payload,route,project,remaining,reset,slot,session,limit}=await r.json()
@@ -93,7 +90,7 @@ async function openStudio(saved){
   const timeout=new AbortController(),stop=setTimeout(()=>timeout.abort(),12000)
   let raw
   try{
-   const resp=await fetch('https://forma-download.forma-studio-68e629.workers.dev/workspace-147',{method:'POST',headers:{'X-Forma-Session':session},signal:timeout.signal,cache:'no-store'})
+   const resp=await fetch('https://forma-download.forma-studio-68e629.workers.dev/workspace-148',{method:'POST',headers:{'X-Forma-Session':session},signal:timeout.signal,cache:'no-store'})
    if(!resp.ok)throw Error('Panels unavailable')
    raw=await resp.arrayBuffer()
   }finally{clearTimeout(stop)}

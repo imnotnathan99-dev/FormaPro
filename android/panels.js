@@ -167,15 +167,70 @@ async function checkMcp(log){
   log(message);alert(message)
  }finally{clearTimeout(timer)}
 }
-function starter(name){
- const sets={cube:['block'],parts:['block','wedge','ball','cyl'],sphere:['ball'],empty:[]}
- const names={cube:'Cube',parts:'Roblox parts',sphere:'Sphere',empty:'Untitled'}
- const parts=sets[name].map((shape,i)=>({
-  id:i+1,name:shape==='cyl'?'Cylinder':shape[0].toUpperCase()+shape.slice(1),shape,
-  pos:name==='parts'?[(i-1.5)*4,1.5,0]:[0,2,0],rot:[0,0,0],size:name==='parts'?[3,3,3]:[4,4,4],u:0,
-  color:name==='sphere'?'#d89060':['#aaa9a7','#207aba','#e5ab3d','#c64b36'][i]
- }))
- return {name:names[name],scene:'unreal',parts,joints:[],nid:parts.length+1,uid:1,sel:[]}
+// Enhance the project's existing file cards without copying model data to the launcher.
+function setupFiles(home,mode){
+ const list=home.querySelector('.fg,.fe')
+ const browse=home.querySelector('#himp')
+ if(browse&&browse.textContent!=='Browse device')browse.textContent='Browse device'
+ if(!list||list.hasAttribute('data-um-files'))return
+ list.setAttribute('data-um-files','')
+ const cards=[...list.querySelectorAll('.fc')]
+ const key='um.starred.v1.'+String(window.fpass?.slot??'local')
+ const stars=new Set()
+ try{for(const name of JSON.parse(localStorage.getItem(key)||'[]'))if(typeof name==='string')stars.add(name)}catch{}
+ const controls=document.createElement('div')
+ controls.className='um-files'
+ controls.innerHTML='<div class="um-filters"><button type="button" data-filter="all">Recent</button><button type="button" data-filter="star">Starred</button></div><input type="search" aria-label="Search projects" placeholder="Search projects"><select aria-label="Sort projects"><option value="date">Recent first</option><option value="name">Name A–Z</option></select>'
+ const empty=document.createElement('p')
+ empty.className='um-no-files';empty.setAttribute('role','status')
+ list.before(controls);list.after(empty)
+ const input=controls.querySelector('input'),sort=controls.querySelector('select')
+ let onlyStars=mode==='starred'
+ const rows=cards.map((card,index)=>{
+  const open=card.querySelector('[data-open],[data-last]')
+  const name=open?.dataset.open||card.querySelector('.nm')?.textContent.trim()||''
+  const pin=document.createElement('button')
+  pin.type='button';pin.className='um-star'
+  pin.setAttribute('aria-label','Star '+name)
+  if(name&&!open?.hasAttribute('data-last'))card.append(pin)
+  pin.onclick=e=>{
+   e.stopPropagation()
+   if(stars.has(name))stars.delete(name);else stars.add(name)
+   try{localStorage.setItem(key,JSON.stringify([...stars]))}catch{}
+   refresh()
+  }
+  return {card,index,name,pin}
+ })
+ function refresh(){
+  const query=input.value.trim().toLocaleLowerCase()
+  let count=0
+  for(const {card,name,pin} of rows){
+   const starred=stars.has(name)
+   pin.setAttribute('aria-pressed',String(starred))
+   pin.textContent=starred?'★':'☆'
+   card.hidden=(onlyStars&&!starred)||!name.toLocaleLowerCase().includes(query)
+   if(!card.hidden)count++
+  }
+  for(const b of controls.querySelectorAll('button'))b.setAttribute('aria-pressed',String((b.dataset.filter==='star')===onlyStars))
+  empty.hidden=!!count||(!cards.length&&!onlyStars&&!query)
+  if(list.classList.contains('fe'))list.hidden=!empty.hidden
+  empty.textContent=query?'No matching projects.':'Star a saved project in Recent to see it here.'
+ }
+ controls.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();onlyStars=b.dataset.filter==='star';refresh()})
+ input.oninput=refresh
+ sort.onchange=()=>{
+  rows.sort((a,b)=>sort.value==='name'?a.name.localeCompare(b.name,undefined,{numeric:true}):a.index-b.index)
+  for(const item of rows)list.append(item.card)
+ }
+ refresh()
+ if(mode==='device'&&browse){
+  const prompt=document.createElement('div')
+  prompt.className='um-device'
+  prompt.innerHTML='<span>Open a project file from your device</span><button type="button">Choose file</button>'
+  prompt.querySelector('button').onclick=e=>{e.stopPropagation();browse.click()}
+  controls.before(prompt)
+  browse.hidden=true
+ }
 }
 function installDocks(css){
  if(document.getElementById('forma-desktop'))return
@@ -195,6 +250,28 @@ function installDocks(css){
  html body #home button.pri,html body button.primary,html body button.active{background:#cf1230!important;color:#ffffff!important;border-color:#f8405b!important}
  #home .hq{display:flex;gap:8px;justify-content:center}
  #home .fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(176px,100%),1fr));gap:10px}
+ #home [hidden]{display:none!important}
+ #home .hw{max-width:1080px!important}
+ #home .hh{background:#080a10db!important;backdrop-filter:blur(14px)}
+ #home .hero,#home #hnew2{display:none!important}
+ #home .hs{margin:18px 0 12px!important;flex-wrap:wrap}
+ #home .hs h2{font-weight:400!important;font-size:21px!important}
+ #home .hs small{display:none}
+ #home .hq2 button,#home .um-files button,#home .um-device button{padding:6px 10px!important;border-radius:8px!important}
+ #home .um-files,#home .um-device{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+ #home .um-filters{display:flex;gap:3px;background:#10131cdd;border:1px solid #ffffff24;padding:3px;border-radius:11px}
+ #home .um-filters button{background:transparent!important;color:#b5bfcc!important;border:0!important}
+ #home .um-filters button[aria-pressed=true]{background:#41202d!important;color:#ff8394!important}
+ #home .um-files input,#home .um-files select{min-width:0;width:auto;font-size:12px;height:36px;background:#10131ce8!important;border:1px solid #ffffff30!important;padding:0 10px;border-radius:9px;color:white}
+ #home .um-files input{flex:1 1 130px}
+ #home .um-files select{flex:0 1 auto}
+ #home .fc{position:relative;background:#10131ceb!important;border-color:#ffffff21!important;border-radius:13px!important;overflow:hidden}
+ #home .fc .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #home .fc .um-star{font:20px system-ui!important;position:absolute;top:7px;right:7px;border-radius:9px!important;width:33px;height:33px;background:#07080bcf!important;color:#eee!important;padding:0!important}
+ #home .fc .um-star[aria-pressed=true]{color:#ff4863!important}
+ #home .um-no-files,#home .um-device{padding:14px;border-radius:12px;background:#10131ce8;border:1px solid #ffffff24;font-size:13px}
+ #home .um-device{justify-content:space-between}
+ #home .um-device button{background:#d91336!important;color:white!important}
  `
  document.head.append(homeStyle)
  document.title='Unreal Models'
@@ -205,20 +282,16 @@ function installDocks(css){
   if(host)host.hidden=!!homeVisible||!!app?.hidden
   if(homeVisible){
    for(const n of home.querySelectorAll('.hb,.hero h1'))if(n.textContent!=='Unreal Models')n.textContent='Unreal Models'
+   setupFiles(home,intent)
    const con=home.querySelector('#hcon')
    if(con&&con.textContent!=='MCP connections')con.textContent='MCP connections'
    const create=home.querySelector('#hnew2,#hnew')
    if(!intent||!create)return
    const action=intent;intent=null
-   if(action==='connect')openConnectors()
-   else if(action==='new')create.click()
+   if(action==='new')create.click()
    else if(action==='import'){
     window.umImport=true
-    if(typeof enter==='function')enter({open:starter('empty')})
-    else create.click()
-   }
-   else if(['cube','parts','sphere','empty'].includes(action)){
-    if(typeof enter==='function')enter({open:starter(action)})
+    if(typeof enter==='function')enter({open:{name:'Untitled',scene:'unreal',parts:[],joints:[],nid:1,uid:1,sel:[]}})
     else create.click()
    }
    return
@@ -235,7 +308,6 @@ function installDocks(css){
   document.body.append(host)
   if(intent==='import')window.umImport=true
   start(surface,null,window.fpass,true)
-  if(intent==='connect')openConnectors()
   intent=null
  }
  function ready(){
